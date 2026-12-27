@@ -11,7 +11,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`Bonjour,\n\nMerci d’avoir pris le temps de partager votre retour au sujet de ${v(0)}. Nous avons bien pris connaissance de votre message : « ${v(1)} ».\n\nNous souhaitons comprendre votre expérience et trouver une solution. Vous pouvez nous contacter directement afin que nous puissions échanger.\n\nBien cordialement.`);}
+function generate(){
+ if(!v(0)||!v(1)||!v(2)){out("Erreur : renseignez le nom du commerce, l’avis reçu et le ton souhaité.");return;}
+ const tone=v(2);
+ const opening=tone.toLowerCase().includes("chaleur")?"Un grand merci pour votre retour !":tone.toLowerCase().includes("formel")?"Nous vous remercions pour votre commentaire.":"Merci d’avoir pris le temps de partager votre expérience.";
+ out(`Bonjour,\n\n${opening} au sujet de ${v(0)}. Nous avons bien pris connaissance de votre message : « ${v(1)} ».\n\nNous souhaitons comprendre votre expérience et trouver une solution. Vous pouvez nous contacter directement afin que nous puissions échanger.\n\nBien cordialement.`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
