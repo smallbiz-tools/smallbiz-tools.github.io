@@ -10,7 +10,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`Écart : ${money(Math.abs(n(0)-n(1)))}\n${n(0)<n(1)?'Offre A est moins chère':n(1)<n(0)?'Offre B est moins chère':'Les deux offres ont le même prix'}`);}
+function generate(){
+ if(v(0)===""||v(1)===""){out("Erreur : renseignez les montants des deux offres.");return;}
+ const a=n(0),b=n(1);
+ if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){out("Erreur : les montants doivent être positifs ou nuls.");return;}
+ out(`Offre A : ${money(a)}\nOffre B : ${money(b)}\nÉcart : ${money(Math.abs(a-b))}\n${a<b?"Offre A est moins chère":b<a?"Offre B est moins chère":"Les deux offres ont le même prix"}\n\nComparer également le périmètre, la qualité, les délais et les conditions avant de décider.`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
