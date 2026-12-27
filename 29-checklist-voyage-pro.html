@@ -10,7 +10,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`DÉPLACEMENT PROFESSIONNEL — ${v(0)}\nDépart : ${v(1)}\n\n☐ Réservation transport\n☐ Hébergement\n☐ Pièce d’identité / documents\n☐ Billets et confirmations\n☐ Agenda et coordonnées\n☐ Chargeurs et matériel\n☐ Justificatifs de dépenses`);}
+function generate(){
+ if(!v(0)||!v(1)){out("Erreur : renseignez la destination et la date de départ.");return;}
+ const date=new Date(v(1)+"T12:00:00");
+ if(Number.isNaN(date.getTime())){out("Erreur : la date de départ est invalide.");return;}
+ out(`DÉPLACEMENT PROFESSIONNEL — ${v(0)}\nDépart : ${new Intl.DateTimeFormat("fr-FR").format(date)}\n\n☐ Vérifier les réservations de transport\n☐ Confirmer l’hébergement\n☐ Préparer pièce d’identité et documents requis\n☐ Enregistrer billets et confirmations\n☐ Préparer agenda et coordonnées\n☐ Charger téléphone et matériel\n☐ Prévoir les justificatifs de dépenses\n☐ Vérifier les conditions d’accès et formalités locales`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
