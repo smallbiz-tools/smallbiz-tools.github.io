@@ -10,7 +10,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`Montant facturable : ${money(n(0)*n(1))}`);}
+function generate(){
+ if(v(0)===""||v(1)===""){out("Erreur : renseignez le nombre d’heures et le tarif horaire.");return;}
+ const h=n(0),rate=n(1);
+ if(!Number.isFinite(h)||!Number.isFinite(rate)||h<0||rate<0){out("Erreur : heures et tarif doivent être positifs ou nuls.");return;}
+ out(`Temps facturable : ${h} h\nTarif horaire : ${money(rate)}\nMontant estimé : ${money(h*rate)}`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
