@@ -10,7 +10,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){const days=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];out(days.map((d,i)=>`${d} — ${['Conseil pratique','Erreur fréquente','Coulisses','Question à la communauté','Présentation d’un bénéfice','Étude de cas','Récapitulatif'][i]} sur ${v(0)} (${v(1)})`).join('\n'));}
+function generate(){
+ if(!v(0)||!v(1)){out("Erreur : renseignez le thème et le réseau social.");return;}
+ const days=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+ const ideas=["Conseil pratique","Erreur fréquente à éviter","Coulisses de votre activité","Question à la communauté","Présentation d’un bénéfice","Exemple ou étude de cas","Récapitulatif de la semaine"];
+ out(`Calendrier éditorial — ${v(0)}\nRéseau : ${v(1)}\n\n`+days.map((d,i)=>`${d} — ${ideas[i]} sur ${v(0)}`).join("\n"));
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
