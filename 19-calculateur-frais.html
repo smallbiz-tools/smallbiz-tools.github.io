@@ -16,6 +16,6 @@ function generate(){
  if(!Number.isFinite(distance)||!Number.isFinite(rate)||distance<0||rate<0){out("Erreur : distance et coût au km doivent être positifs ou nuls.");return;}
  out(`Distance aller-retour : ${distance} km\nCoût estimé au km : ${money(rate)}\nFrais estimés : ${money(distance*rate)}\n\nEstimation indicative, hors éventuels frais annexes.`);
 }
-async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
+async async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
