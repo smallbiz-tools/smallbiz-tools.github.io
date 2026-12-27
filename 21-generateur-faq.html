@@ -16,6 +16,6 @@ function generate(){
  if([0,1,2,3].some(i=>!v(i))){out("Erreur : renseignez le produit ou service et les trois questions.");return;}
  out(`FAQ — ${v(0)}\n\nQ : ${v(1)}\nR : Consultez la présentation du produit ou contactez-nous pour une réponse adaptée.\n\nQ : ${v(2)}\nR : Les modalités dépendent de votre situation ; contactez-nous pour confirmation.\n\nQ : ${v(3)}\nR : Nous vous répondrons avec les informations précises nécessaires.\n\nÀ vérifier et compléter avec des réponses exactes avant publication.`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
