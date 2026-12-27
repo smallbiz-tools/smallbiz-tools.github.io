@@ -34,6 +34,7 @@
 - **Plan de formation** — Créer un mini-plan de formation (`28-plan-formation.html`)
 - **Checklist déplacement pro** — Préparer un déplacement professionnel (`29-checklist-voyage-pro.html`)
 - **Mini CRM local** — Garder une liste de prospects dans le navigateur (`30-mini-crm.html`)
+- **Créateur de CV gratuit** — Préparer un CV et l’imprimer en PDF (`31-createur-cv.html`)
 
 ## Accéder aux outils
 
