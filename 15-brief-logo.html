@@ -16,6 +16,6 @@ function generate(){
  if([0,1,2,3].some(i=>!v(i))){out("Erreur : renseignez la marque, le secteur, les valeurs et les couleurs souhaitées.");return;}
  out(`BRIEF IDENTITÉ VISUELLE\nMarque : ${v(0)}\nSecteur : ${v(1)}\nValeurs : ${v(2)}\nCouleurs souhaitées : ${v(3)}\n\nLivrables à définir : logo principal, déclinaisons, palette, typographies et règles d’usage.\n\nÀ préciser avec le graphiste : publics visés, concurrents, usages du logo, contraintes techniques et exemples de styles appréciés.`);
 }
-async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
+async async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
