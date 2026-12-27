@@ -15,6 +15,6 @@ function generate(){
  if([0,1,2].some(i=>!v(i))){out("Erreur : renseignez la marque, l’activité et la qualité distinctive.");return;}
  out([`${v(0)} : ${v(2)}, au service de ${v(1)}.`,`La simplicité au cœur de ${v(1)}.`,`${v(2)}. La différence ${v(0)}.`,`Avancez avec ${v(0)} : ${v(2)}.`].join("\n"));
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
