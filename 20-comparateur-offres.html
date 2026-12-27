@@ -16,6 +16,6 @@ function generate(){
  if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){out("Erreur : les montants doivent être positifs ou nuls.");return;}
  out(`Offre A : ${money(a)}\nOffre B : ${money(b)}\nÉcart : ${money(Math.abs(a-b))}\n${a<b?"Offre A est moins chère":b<a?"Offre B est moins chère":"Les deux offres ont le même prix"}\n\nComparer également le périmètre, la qualité, les délais et les conditions avant de décider.`);
 }
-async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
+async async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
