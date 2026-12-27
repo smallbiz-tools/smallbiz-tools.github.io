@@ -12,7 +12,15 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`Objet : Relance de paiement — ${v(1)}\n\nBonjour ${v(0)},\n\nSauf erreur de notre part, la facture ${v(1)} d'un montant de ${money(n(2))}, échue le ${v(3)}, reste à ce jour impayée.\n\nPourriez-vous nous confirmer sa date de règlement ?\n\nCordialement,\n[Votre nom]`);}
+function generate(){
+ const client=v(0),invoice=v(1),rawAmount=v(2),rawDate=v(3);
+ if(!client||!invoice||rawAmount===""||!rawDate){out("Erreur : renseignez le client, la référence de facture, le montant et la date d’échéance.");return;}
+ const amount=Number(rawAmount),date=new Date(rawDate+"T12:00:00");
+ if(!Number.isFinite(amount)||amount<0){out("Erreur : le montant doit être un nombre positif ou nul.");return;}
+ if(Number.isNaN(date.getTime())){out("Erreur : la date d’échéance est invalide.");return;}
+ const due=new Intl.DateTimeFormat("fr-FR").format(date);
+ out(`Objet : Relance de paiement — facture ${invoice}\n\nBonjour ${client},\n\nSauf erreur de notre part, la facture ${invoice} d’un montant de ${money(amount)}, arrivée à échéance le ${due}, semble rester impayée à ce jour.\n\nPourriez-vous nous confirmer sa date de règlement ou nous signaler si le paiement a déjà été effectué ?\n\nJe vous remercie par avance.\n\nCordialement,\n[Votre nom]`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
