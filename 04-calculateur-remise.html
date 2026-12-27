@@ -10,7 +10,14 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){const p=n(0),d=n(1);out(`Prix remisé : ${money(p*(1-d/100))}\nÉconomie : ${money(p*d/100)}`);}
+function generate(){
+ const rawPrice=v(0),rawDiscount=v(1);
+ if(rawPrice===""||rawDiscount===""){out("Erreur : renseignez le prix initial et le pourcentage de remise.");return;}
+ const p=Number(rawPrice),d=Number(rawDiscount);
+ if(!Number.isFinite(p)||p<0){out("Erreur : le prix initial doit être un nombre positif ou nul.");return;}
+ if(!Number.isFinite(d)||d<0||d>100){out("Erreur : la remise doit être comprise entre 0 et 100 %.");return;}
+ out(`Prix initial : ${money(p)}\nRemise : ${d} %\nÉconomie : ${money(p*d/100)}\nPrix remisé : ${money(p*(1-d/100))}`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
