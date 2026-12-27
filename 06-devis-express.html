@@ -12,7 +12,14 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`DEVIS\nClient : ${v(0)}\nPrestation : ${v(1)}\nQuantité : ${n(2)}\nPrix unitaire : ${money(n(3))}\nTOTAL : ${money(n(2)*n(3))}\n\nDocument indicatif à compléter et vérifier avant envoi.`);}
+function generate(){
+ const client=v(0),service=v(1),rawQty=v(2),rawUnit=v(3);
+ if(!client||!service||rawQty===""||rawUnit===""){out("Erreur : renseignez le client, la prestation, la quantité et le prix unitaire.");return;}
+ const q=Number(rawQty),u=Number(rawUnit);
+ if(!Number.isFinite(q)||q<=0){out("Erreur : la quantité doit être supérieure à zéro.");return;}
+ if(!Number.isFinite(u)||u<0){out("Erreur : le prix unitaire doit être positif ou nul.");return;}
+ out(`DEVIS\nClient : ${client}\nPrestation : ${service}\nQuantité : ${q}\nPrix unitaire HT : ${money(u)}\nTOTAL HT : ${money(q*u)}\n\nTVA non incluse dans ce calcul. Ajouter le taux et le montant de TVA si applicable.\nDocument indicatif : compléter les coordonnées, la durée de validité et les conditions avant envoi.`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
