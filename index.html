@@ -1,151 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free browser-based business tools: create quotes and invoices, write payment reminders, build a sponsorship media kit and campaign report. No account or upload.">
-<title>SmallBiz Tools — Free Business Admin Toolkit</title>
+<meta name="description" content="30 micro-outils gratuits pour gérer son activité : budget, devis, factures, marketing, organisation et suivi commercial. Sans compte.">
+<meta name="theme-color" content="#102c31">
+<title>MicroOutils — 30 outils gratuits pour votre activité</title>
 <style>
-:root{--ink:#17232d;--muted:#61717e;--line:#dce4e8;--bg:#f4f7f8;--paper:#fff;--brand:#126b5c;--soft:#e7f3f0;--accent:#f0b45d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#102c31;color:white;padding:28px 20px 24px}header .wrap,main,.footer{max-width:1080px;margin:auto}
-.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:11px;color:#a8d7ca;font-weight:800}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:8px 0 10px;max-width:760px}
-header p{max-width:720px;color:#d4e4e0;margin:0}
-main{padding:22px 18px 60px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.nav button,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer;background:var(--soft);color:var(--brand)}
-.nav button.active,.btn.primary{background:var(--brand);color:white}
-.panel{display:none}.panel.active{display:block}
-.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px #18313b08}
-h2{font-size:23px;margin:0 0 5px}h3{font-size:16px;margin:20px 0 8px}
-.sub{color:var(--muted);margin:0 0 16px}
-label{display:block;font-size:13px;font-weight:750;margin:12px 0 5px}
-input,textarea,select{width:100%;border:1px solid #cbd6dc;border-radius:9px;padding:10px 11px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:84px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.btn.secondary{background:#edf1f3;color:var(--ink)}
-.preview{background:white;border:1px dashed #b8c8ce;border-radius:12px;padding:22px;min-height:280px}
-.preview h2{font-size:25px}.big{font-size:26px;font-weight:850}.muted{color:var(--muted)}
-table{width:100%;border-collapse:collapse;margin:12px 0}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-size:13px}
-.right{text-align:right}.notice{font-size:12px;color:var(--muted);background:#f2f6f7;padding:10px;border-radius:8px;margin-top:12px}
-.stat{display:inline-block;background:var(--soft);border-radius:10px;padding:10px 12px;margin:5px}
-footer{padding:22px 18px;color:var(--muted);font-size:12px}.footer{border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
-@media print{header,.nav,.formcard,.actions,footer{display:none!important}body{background:white}.panel{display:none!important}.panel.active{display:block!important}main{padding:0}.layout{display:block}.preview{border:0;padding:0}.card:not(.preview){display:none}}
+:root{--ink:#17232d;--muted:#60717a;--line:#dce4e8;--bg:#f3f6f7;--paper:#fff;--brand:#126b5c;--soft:#e7f3f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#102c31;color:#fff;padding:42px 20px 36px}header .wrap,main,footer .wrap{max-width:1080px;margin:auto}
+.kicker{color:#a8d7ca;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0;max-width:760px}
+header p{max-width:700px;color:#d4e4e0;margin:0}
+main{padding:24px 18px 54px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+input[type=search]{flex:1;min-width:220px;border:1px solid #bdcbd0;border-radius:12px;padding:13px 15px;font:inherit;background:white}
+.count{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;min-height:180px;box-shadow:0 4px 16px #18313b08}
+.number{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.08em}
+h2{font-size:18px;line-height:1.25;margin:8px 0}
+.card p{color:var(--muted);font-size:14px;margin:0 0 16px}
+a.open{margin-top:auto;display:inline-block;text-decoration:none;text-align:center;background:var(--soft);color:var(--brand);font-weight:800;border-radius:9px;padding:10px 12px}
+a.open:focus,input:focus{outline:3px solid #8bc8ba;outline-offset:2px}
+.empty{display:none;background:white;border:1px solid var(--line);padding:22px;border-radius:12px;color:var(--muted)}
+.info{margin-top:22px;background:#e7f3f0;border-radius:13px;padding:16px;color:#24564d;font-size:14px}
+footer{padding:22px 18px;color:var(--muted);font-size:13px}footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+@media(prefers-reduced-motion:no-preference){a.open{transition:background .15s,transform .15s}a.open:hover{background:#d4ebe4;transform:translateY(-1px)}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="kicker">Free tools · No account · No upload</div>
-<h1>Less admin. More time to earn.</h1>
-<p>Simple business paperwork and sponsorship tools that run in your browser. Your entries stay on your device. Create a document, print or save it as PDF.</p>
+<div class="kicker">Gratuit · En français · Sans compte</div>
+<h1>30 outils simples pour mieux gérer votre activité.</h1>
+<p>Calculez vos prix, préparez vos documents, organisez votre travail et suivez vos prospects. Choisissez un outil : il s’ouvre directement dans votre navigateur.</p>
 </div></header>
 <main>
-<div class="nav" role="tablist" aria-label="Business tools">
-<button class="active" data-tab="invoice">Quote & invoice</button>
-<button data-tab="reminder">Payment reminder</button>
-<button data-tab="sponsor">Sponsor media kit</button>
-<button data-tab="campaign">Campaign report</button>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Rechercher un outil (ex. facture, marge, client)…" aria-label="Rechercher un outil">
+<span class="count" id="count" aria-live="polite">30 outils</span>
 </div>
-
-<section class="panel active" id="invoice">
-<div class="layout">
-<div class="card formcard">
-<h2>Quote / invoice generator</h2><p class="sub">Create a clean quote or invoice. Tax settings are manual; check local requirements.</p>
-<div class="row"><div><label>Document type</label><select id="docType"><option>Quote</option><option>Invoice</option><option>Receipt</option></select></div><div><label>Document number</label><input id="docNo" placeholder="INV-0001"></div></div>
-<div class="row"><div><label>Your business</label><input id="seller" placeholder="Business name"></div><div><label>Client</label><input id="buyer" placeholder="Client name"></div></div>
-<div class="row"><div><label>Issue date</label><input id="issueDate" type="date"></div><div><label>Due date</label><input id="dueDate" type="date"></div></div>
-<label>Description of work / item</label><input id="itemName" placeholder="Consulting, design, repair…">
-<div class="row"><div><label>Quantity</label><input id="qty" type="number" min="0" step="0.01" value="1"></div><div><label>Unit price</label><input id="unit" type="number" min="0" step="0.01" value="50"></div></div>
-<div class="row"><div><label>Tax rate (%)</label><input id="tax" type="number" min="0" max="100" step="0.01" value="0"></div><div><label>Currency</label><select id="currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="CAD">CAD $</option></select></div></div>
-<label>Payment details / notes</label><textarea id="notes" placeholder="Bank transfer details, payment terms, thank you…"></textarea>
-<div class="actions"><button class="btn primary" onclick="renderInvoice()">Update document</button><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div>
+<div class="grid" id="tools">
+<article class="card"><span class="number">01 · FINANCES</span><h2>Budget personnel</h2><p>Suivre vos revenus, vos dépenses et votre solde mensuel.</p><a class="open" href="01-budget-perso.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">02 · FINANCES</span><h2>Calculateur de prix de vente</h2><p>Déterminer un prix à partir de vos coûts et de votre marge cible.</p><a class="open" href="02-prix-de-vente.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">03 · FINANCES</span><h2>Convertisseur HT / TTC</h2><p>Calculer un montant hors taxes, la TVA et le total TTC.</p><a class="open" href="03-convertisseur-tva.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">04 · FINANCES</span><h2>Calculateur de remise</h2><p>Calculer le prix remisé et l’économie réalisée.</p><a class="open" href="04-calculateur-remise.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">05 · FINANCES</span><h2>Calculateur de marge</h2><p>Calculer une marge brute et son taux.</p><a class="open" href="05-calculateur-marge.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">06 · DOCUMENTS</span><h2>Devis express</h2><p>Préparer un devis simple et imprimable.</p><a class="open" href="06-devis-express.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">07 · DOCUMENTS</span><h2>Facture simple</h2><p>Créer une facture simple à imprimer.</p><a class="open" href="07-facture-simple.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">08 · COMMERCIAL</span><h2>Relance d’impayé</h2><p>Rédiger un message professionnel pour une facture en retard.</p><a class="open" href="08-relance-impaye.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">09 · MARKETING</span><h2>Bio professionnelle</h2><p>Générer une courte présentation professionnelle.</p><a class="open" href="09-generateur-bio.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">10 · MARKETING</span><h2>Description produit</h2><p>Rédiger une fiche produit claire et structurée.</p><a class="open" href="10-description-produit.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">11 · MARKETING</span><h2>Post pour réseaux sociaux</h2><p>Créer un message promotionnel prêt à adapter.</p><a class="open" href="11-post-reseaux.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">12 · MARKETING</span><h2>Calendrier éditorial</h2><p>Préparer sept idées de publications.</p><a class="open" href="12-calendrier-contenu.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">13 · COMMERCIAL</span><h2>Email commercial</h2><p>Préparer un email de prospection personnalisé.</p><a class="open" href="13-email-commercial.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">14 · COMMERCIAL</span><h2>Réponse à un avis client</h2><p>Rédiger une réponse adaptée à un commentaire client.</p><a class="open" href="14-reponse-avis.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">15 · MARKETING</span><h2>Brief identité visuelle</h2><p>Structurer les besoins d’un projet de logo ou d’identité.</p><a class="open" href="15-brief-logo.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">16 · ORGANISATION</span><h2>Checklist de lancement</h2><p>Préparer les étapes de lancement d’une activité.</p><a class="open" href="16-checklist-lancement.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">17 · ORGANISATION</span><h2>Suivi des objectifs</h2><p>Mesurer votre progression vers un objectif.</p><a class="open" href="17-suivi-objectifs.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">18 · FINANCES</span><h2>Temps facturable</h2><p>Convertir des heures et un tarif en montant facturable.</p><a class="open" href="18-calculateur-temps.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">19 · FINANCES</span><h2>Frais kilométriques</h2><p>Estimer le coût d’un trajet professionnel.</p><a class="open" href="19-calculateur-frais.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">20 · FINANCES</span><h2>Comparateur d’offres</h2><p>Comparer deux propositions chiffrées.</p><a class="open" href="20-comparateur-offres.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">21 · ORGANISATION</span><h2>Générateur de FAQ</h2><p>Organiser des questions fréquentes et leurs réponses.</p><a class="open" href="21-generateur-faq.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">22 · ORGANISATION</span><h2>Plan de réunion</h2><p>Préparer un ordre du jour clair.</p><a class="open" href="22-plan-reunion.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">23 · ORGANISATION</span><h2>Compte-rendu rapide</h2><p>Structurer les notes et décisions d’une réunion.</p><a class="open" href="23-compte-rendu.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">24 · GESTION</span><h2>Calculateur de stock</h2><p>Estimer le stock restant et le seuil de réapprovisionnement.</p><a class="open" href="24-calculateur-stock.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">25 · MARKETING</span><h2>Taux de conversion</h2><p>Calculer le taux de conversion à partir de vos chiffres.</p><a class="open" href="25-calculateur-conversion.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">26 · MARKETING</span><h2>Coût par acquisition</h2><p>Calculer le coût par acquisition et le coût par clic.</p><a class="open" href="26-calculateur-cout-pub.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">27 · MARKETING</span><h2>Générateur de slogans</h2><p>Proposer des idées de slogans pour votre activité.</p><a class="open" href="27-generateur-slogan.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">28 · ORGANISATION</span><h2>Plan de formation</h2><p>Créer un mini-plan de formation structuré.</p><a class="open" href="28-plan-formation.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">29 · ORGANISATION</span><h2>Checklist déplacement pro</h2><p>Préparer les éléments utiles à un déplacement professionnel.</p><a class="open" href="29-checklist-voyage-pro.html">Ouvrir l’outil →</a></article>
+<article class="card"><span class="number">30 · COMMERCIAL</span><h2>Mini CRM local</h2><p>Garder une liste de prospects dans votre navigateur.</p><a class="open" href="30-mini-crm.html">Ouvrir l’outil →</a></article>
 </div>
-<div class="card"><div class="preview" id="invoicePreview"></div><div class="notice">This tool calculates totals only. It does not certify that a document meets your country's invoicing, tax or accounting rules.</div></div>
-</div>
-</section>
-
-<section class="panel" id="reminder">
-<div class="layout">
-<div class="card formcard">
-<h2>Overdue payment reminder</h2><p class="sub">Generate a polite, clear follow-up message for an unpaid invoice.</p>
-<label>Client name</label><input id="rClient" placeholder="Alex / Company Ltd">
-<div class="row"><div><label>Invoice number</label><input id="rInvoice" placeholder="INV-0001"></div><div><label>Amount due</label><input id="rAmount" type="number" min="0" step="0.01" placeholder="250"></div></div>
-<div class="row"><div><label>Currency</label><select id="rCurrency"><option>EUR</option><option>USD</option><option>GBP</option><option>CAD</option></select></div><div><label>Due date</label><input id="rDue" type="date"></div></div>
-<label>Tone</label><select id="rTone"><option value="friendly">Friendly first reminder</option><option value="firm">Firm second reminder</option><option value="final">Final professional reminder</option></select>
-<label>Payment link or details (optional)</label><input id="rPay" placeholder="Bank transfer details or payment URL">
-<div class="actions"><button class="btn primary" onclick="renderReminder()">Generate message</button><button class="btn secondary" onclick="copyReminder()">Copy text</button></div>
-</div>
-<div class="card"><div class="preview"><h2>Message preview</h2><p id="reminderPreview" style="white-space:pre-wrap">Fill in the details to generate a reminder.</p></div><div class="notice">Review the message and local debt-collection rules before sending. The tool does not send messages automatically.</div></div>
-</div>
-</section>
-
-<section class="panel" id="sponsor">
-<div class="layout">
-<div class="card formcard">
-<h2>Sponsorship media kit</h2><p class="sub">Create a one-page profile for a channel, newsletter or creator.</p>
-<label>Brand / channel name</label><input id="sName" placeholder="The Daily Brief">
-<label>Topic / niche</label><input id="sNiche" placeholder="Technology, local news, gaming…">
-<div class="row"><div><label>Audience size</label><input id="sSubs" type="number" min="0" placeholder="25000"></div><div><label>Average views / opens</label><input id="sViews" type="number" min="0" placeholder="6000"></div></div>
-<div class="row"><div><label>Audience location</label><input id="sGeo" placeholder="English-speaking / Europe"></div><div><label>Sponsored placement price</label><input id="sPrice" type="number" min="0" step="0.01" placeholder="80"></div></div>
-<div class="row"><div><label>Currency</label><select id="sCurrency"><option>EUR</option><option>USD</option><option>GBP</option></select></div><div><label>Contact</label><input id="sContact" placeholder="@handle or email"></div></div>
-<label>About the audience</label><textarea id="sAbout" placeholder="Describe who follows you and why the audience is relevant."></textarea>
-<div class="actions"><button class="btn primary" onclick="renderSponsor()">Update media kit</button><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div>
-</div>
-<div class="card"><div class="preview" id="sponsorPreview"></div><div class="notice">All audience figures are supplied by the publisher and are not independently verified. Attach dated platform screenshots when pitching advertisers.</div></div>
-</div>
-</section>
-
-<section class="panel" id="campaign">
-<div class="layout">
-<div class="card formcard">
-<h2>Sponsored campaign report</h2><p class="sub">Create a transparent campaign summary. Do not present self-reported views as independently verified.</p>
-<label>Campaign / advertiser</label><input id="cName" placeholder="Spring launch — Brand X">
-<div class="row"><div><label>Channel</label><input id="cChannel" placeholder="@channel"></div><div><label>Publication date</label><input id="cDate" type="date"></div></div>
-<div class="row"><div><label>Views (source)</label><input id="cViews" type="number" min="0" placeholder="Enter reported views"></div><div><label>Source / evidence</label><select id="cSource"><option>Publisher-reported</option><option>Platform screenshot supplied</option><option>API / independently measured</option></select></div></div>
-<div class="row"><div><label>Tracked link redirects</label><input id="cClicks" type="number" min="0" placeholder="0"></div><div><label>Campaign fee</label><input id="cFee" type="number" min="0" step="0.01" placeholder="100"></div></div>
-<label>Notes / delivery details</label><textarea id="cNotes" placeholder="Post URL, placement, timing, caveats…"></textarea>
-<div class="actions"><button class="btn primary" onclick="renderCampaign()">Generate report</button><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div>
-</div>
-<div class="card"><div class="preview" id="campaignPreview"></div><div class="notice">Views, clicks and unique users are different metrics. Only label a metric verified when its source genuinely supports that claim.</div></div>
-</div>
-</section>
+<p class="empty" id="empty">Aucun outil ne correspond à cette recherche.</p>
+<div class="info"><strong>Confidentialité :</strong> les outils sont conçus pour fonctionner dans votre navigateur, sans compte. Les données saisies restent sur votre appareil, sauf indication contraire affichée dans un outil. Vérifiez toujours les règles comptables et fiscales applicables à votre situation.</div>
 </main>
-<footer><div class="footer">SmallBiz Tools · Free browser-based utilities. No login, no analytics tracker, no external AI calls. Information entered here stays in this browser session; it is not saved to a server. Always check local legal and tax requirements.</div></footer>
+<footer><div class="wrap">MicroOutils · 30 outils gratuits pour les indépendants et petites activités.</div></footer>
 <script>
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=id=>Math.max(0,Number($(id).value)||0);
-const money=(n,c)=>new Intl.NumberFormat(undefined,{style:"currency",currency:c}).format(n);
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
- document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));
-}));
-$("issueDate").value=new Date().toISOString().slice(0,10);
-function renderInvoice(){
- const type=esc($("docType").value), no=esc($("docNo").value||"—"), seller=esc($("seller").value||"Your business"), buyer=esc($("buyer").value||"Client");
- const qty=num("qty"), unit=num("unit"), tax=Math.min(100,num("tax")), cur=$("currency").value, sub=qty*unit, total=sub*(1+tax/100);
- $("invoicePreview").innerHTML=`<div class="muted">${type.toUpperCase()}</div><h2>${seller}</h2><p>To: <b>${buyer}</b></p><p class="muted">Document: ${no} · Issued: ${esc($("issueDate").value||"—")} · Due: ${esc($("dueDate").value||"—")}</p><table><tr><th>Description</th><th class="right">Qty</th><th class="right">Unit</th><th class="right">Total</th></tr><tr><td>${esc($("itemName").value||"Service / item")}</td><td class="right">${qty}</td><td class="right">${money(unit,cur)}</td><td class="right">${money(sub,cur)}</td></tr></table><p class="right">Subtotal: ${money(sub,cur)}<br>Tax (${tax}%): ${money(sub*tax/100,cur)}</p><p class="right big">Total: ${money(total,cur)}</p><p>${esc($("notes").value).replace(/\n/g,"<br>")}</p>`;
-}
-function renderReminder(){
- const client=$("rClient").value||"there", inv=$("rInvoice").value||"the invoice", amount=money(num("rAmount"),$("rCurrency").value), due=$("rDue").value||"the due date", pay=$("rPay").value;
- const tone=$("rTone").value;
- let intro=tone==="friendly"?"I hope you're well. This is a friendly reminder that":"Our records show that the following invoice remains unpaid:";
- let close=tone==="final"?"Please contact me promptly if payment has already been made or if there is an issue to resolve.":"Please let me know if you need another copy or have any questions.";
- $("reminderPreview").textContent=`Subject: Payment reminder — ${inv}\n\nHi ${client},\n\n${intro} invoice ${inv} for ${amount}, due on ${due}.\n${pay?"Payment details: "+pay+"\n":""}\n${close}\n\nThank you,\n[Your name]`;
-}
-async function copyReminder(){if(!$("reminderPreview").textContent.includes("Hi "))renderReminder();try{await navigator.clipboard.writeText($("reminderPreview").textContent);alert("Message copied.");}catch(e){alert("Select and copy the message manually.");}}
-function renderSponsor(){
- const name=esc($("sName").value||"Your channel"), niche=esc($("sNiche").value||"Topic"), subs=num("sSubs"), views=num("sViews"), geo=esc($("sGeo").value||"—"), price=num("sPrice"), cur=$("sCurrency").value;
- $("sponsorPreview").innerHTML=`<div class="muted">MEDIA KIT · PARTNERSHIPS</div><h2>${name}</h2><p>${niche}</p><div class="stat"><small>Audience</small><br><b>${subs.toLocaleString()} followers</b></div><div class="stat"><small>Average views / opens</small><br><b>${views.toLocaleString()}</b></div><div class="stat"><small>Audience</small><br><b>${geo}</b></div><h3>About</h3><p>${esc($("sAbout").value||"Add a short description of your audience.")}</p><h3>Sponsored placement</h3><div class="big">${price?money(price,cur):"Price on request"}</div><h3>Contact</h3><b>${esc($("sContact").value||"Add contact details")}</b><p class="notice">Metrics supplied by publisher; not independently verified. Provide dated evidence to advertisers.</p>`;
-}
-function renderCampaign(){
- const source=esc($("cSource").value), views=$("cViews").value?num("cViews").toLocaleString():"Not supplied", clicks=$("cClicks").value?num("cClicks").toLocaleString():"Not supplied";
- $("campaignPreview").innerHTML=`<div class="muted">CAMPAIGN DELIVERY REPORT</div><h2>${esc($("cName").value||"Campaign name")}</h2><p>Channel: <b>${esc($("cChannel").value||"—")}</b><br>Publication date: ${esc($("cDate").value||"—")}</p><div class="stat"><small>Reported views</small><br><b>${views}</b></div><div class="stat"><small>Tracked redirects</small><br><b>${clicks}</b></div><p>Views source: <b>${source}</b></p><h3>Campaign fee</h3><div class="big">${$("cFee").value?money(num("cFee"),"EUR"):"—"}</div><h3>Notes</h3><p>${esc($("cNotes").value||"—")}</p><p class="notice">Views and tracked redirects are different metrics. Reported views are not independently verified unless the stated evidence supports that status.</p>`;
-}
-renderInvoice();renderReminder();renderSponsor();renderCampaign();
+const search=document.getElementById("search"),cards=[...document.querySelectorAll(".card")],count=document.getElementById("count"),empty=document.getElementById("empty");
+search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("fr");let visible=0;cards.forEach(card=>{const show=card.textContent.toLocaleLowerCase("fr").includes(q);card.hidden=!show;if(show)visible++});count.textContent=visible+" outil"+(visible>1?"s":"");empty.style.display=visible?"none":"block"});
 </script>
 </body></html>
