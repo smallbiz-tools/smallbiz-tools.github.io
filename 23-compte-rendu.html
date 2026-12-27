@@ -16,6 +16,6 @@ function generate(){
  if([0,1,2,3].some(i=>!v(i))){out("Erreur : renseignez la réunion, les décisions, les actions et les responsables.");return;}
  out(`COMPTE-RENDU — ${v(0)}\nDate : ${new Intl.DateTimeFormat("fr-FR").format(new Date())}\n\nDécisions :\n${v(1)}\n\nActions :\n${v(2)}\n\nResponsables :\n${v(3)}\n\nÀ compléter avec la liste des participants et les échéances précises.`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
