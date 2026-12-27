@@ -17,6 +17,6 @@ function generate(){
  if(!Number.isInteger(duration)||duration<=0){out("Erreur : la durée doit être un nombre entier de minutes supérieur à zéro.");return;}
  out(`ORDRE DU JOUR\nSujet : ${v(0)}\nParticipants : ${v(1)}\nDurée : ${duration} minutes\n\n1. Objectif et contexte\n2. Points à traiter\n3. Décisions à prendre\n4. Actions, responsables et échéances\n5. Synthèse`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
