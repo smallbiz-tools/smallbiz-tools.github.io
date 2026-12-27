@@ -20,6 +20,6 @@ function generate(){
  if(!Number.isFinite(u)||u<0){out("Erreur : le prix unitaire doit être positif ou nul.");return;}
  out(`DEVIS\nClient : ${client}\nPrestation : ${service}\nQuantité : ${q}\nPrix unitaire HT : ${money(u)}\nTOTAL HT : ${money(q*u)}\n\nTVA non incluse dans ce calcul. Ajouter le taux et le montant de TVA si applicable.\nDocument indicatif : compléter les coordonnées, la durée de validité et les conditions avant envoi.`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
