@@ -19,6 +19,6 @@ function generate(){
  if(conversions>clicks){out("Erreur : les conversions ne peuvent pas dépasser les clics.");return;}
  out(`Budget publicitaire : ${money(budget)}\nConversions : ${conversions}\nClics : ${clicks}\nCoût par acquisition (CPA) : ${conversions?money(budget/conversions):"non calculable (aucune conversion)"}\nCoût par clic (CPC) : ${clicks?money(budget/clicks):"non calculable (aucun clic)"}`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
