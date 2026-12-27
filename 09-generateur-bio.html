@@ -18,6 +18,6 @@ function generate(){
  if(!Number.isInteger(years)||years<0){out("Erreur : les années d’expérience doivent être un nombre entier positif ou nul.");return;}
  out(`${v(0)} est ${v(1)} spécialisé(e) en ${v(2)}. Avec ${years} année(s) d’expérience, ${v(0)} accompagne ses clients avec une approche pragmatique et orientée résultats.`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
