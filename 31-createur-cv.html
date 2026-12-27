@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Créateur de CV gratuit — MicroOutils</title>
+<meta name="description" content="Créez gratuitement un CV simple et lisible directement dans votre navigateur. Remplissez vos informations, prévisualisez et imprimez en PDF.">
+<link rel="canonical" href="https://vicocherion-del.github.io/smallbiz-tools-/31-createur-cv.html">
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#17232d;font:16px/1.55 system-ui,sans-serif}header{background:#102c31;color:#fff;padding:30px 18px}header div,main{max-width:1000px;margin:auto}header a{color:#a8d7ca}main{padding:24px 18px 55px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.card{background:#fff;border:1px solid #dce4e8;border-radius:14px;padding:18px;margin-bottom:16px}label{display:block;font-weight:700;margin:12px 0 5px}input,textarea{width:100%;padding:11px;border:1px solid #bdcbd0;border-radius:8px;font:inherit}textarea{min-height:90px;resize:vertical}button{border:0;border-radius:9px;padding:12px 16px;margin:12px 8px 0 0;background:#126b5c;color:white;font:inherit;font-weight:800;cursor:pointer}.secondary{background:#e7f3f0;color:#126b5c}#preview{min-height:420px;padding:26px;background:#fff;border:1px solid #dce4e8;color:#17232d}#preview h2{font-size:28px;margin:0}#preview h3{margin:22px 0 5px;border-bottom:1px solid #cbd5e1;padding-bottom:4px}#preview .muted{color:#53636b}.tip{font-size:13px;color:#60717a}.offer{margin-top:16px;background:#102c31;color:white;padding:18px;border-radius:12px}.offer a{color:#a8d7ca;font-weight:800}@media(max-width:720px){.layout{grid-template-columns:1fr}}@media print{body{background:white}header,.form,.actions,.offer,.tip,.back{display:none!important}main{padding:0}.layout{display:block}.card{border:0;padding:0;margin:0}#preview{border:0;padding:0;min-height:0}}
+</style>
+</head>
+<body>
+<header><div><a href="index.html">← Tous les outils</a><h1>Créateur de CV gratuit</h1><p>Préparez un CV clair, directement dans votre navigateur, puis imprimez-le en PDF.</p></div></header>
+<main><div class="layout">
+<section class="card form">
+<h2>Vos informations</h2>
+<p class="tip">Les informations saisies restent dans cette page : elles ne sont pas envoyées à un serveur et ne sont pas sauvegardées automatiquement.</p>
+<label for="name">Nom et prénom</label><input id="name" autocomplete="name" maxlength="100" placeholder="Ex. Camille Martin">
+<label for="job">Intitulé du poste recherché</label><input id="job" maxlength="120" placeholder="Ex. Assistant administratif">
+<label for="contact">Email et téléphone</label><input id="contact" maxlength="160" placeholder="camille@email.fr · 06 00 00 00 00">
+<label for="city">Ville / mobilité</label><input id="city" maxlength="100" placeholder="Ex. Saint-Denis · Île-de-France">
+<label for="summary">Présentation professionnelle</label><textarea id="summary" maxlength="1200" placeholder="Présentez votre profil, vos points forts et votre objectif."></textarea>
+<label for="experience">Expériences professionnelles</label><textarea id="experience" maxlength="3000" placeholder="Poste — Employeur — Dates&#10;Missions et réalisations pertinentes"></textarea>
+<label for="skills">Compétences</label><textarea id="skills" maxlength="1200" placeholder="Compétence 1 · Compétence 2 · Outils maîtrisés"></textarea>
+<label for="education">Formations et diplômes</label><textarea id="education" maxlength="2000" placeholder="Diplôme — Établissement — Année"></textarea>
+<div class="actions"><button type="button" id="update">Mettre à jour l’aperçu</button><button type="button" class="secondary" id="print">Imprimer / Enregistrer en PDF</button><button type="button" class="secondary" id="clear">Effacer</button></div>
+</section>
+<section>
+<div class="card"><div id="preview" aria-live="polite"><h2>Votre nom</h2><p class="muted">Intitulé du poste · Coordonnées · Ville</p><p>Complétez le formulaire puis appuyez sur « Mettre à jour l’aperçu ».</p></div></div>
+<div class="offer"><strong>Vous souhaitez un CV et une lettre personnalisés ?</strong><p>Découvrez le pack CV Signature : deux documents préparés à partir de votre parcours et du poste visé, pour 19 €.</p><a href="cv-signature-19.html">Voir le pack CV + lettre — 19 € →</a></div>
+</section>
+</div>
+<p class="tip back"><a href="guide-cv-efficace.html">Lire aussi : notre guide pour faire un CV efficace.</a></p>
+</main>
+<script>
+const fields=["name","job","contact","city","summary","experience","skills","education"];
+const value=id=>document.getElementById(id).value.trim();
+const esc=s=>s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function section(title,id){const text=value(id);return text?"<h3>"+title+"</h3><p>"+esc(text).replace(/\n/g,"<br>")+"</p>":""}
+function update(){
+ const name=value("name")||"Votre nom";
+ const contact=[value("contact"),value("city")].filter(Boolean).join(" · ");
+ const html="<h2>"+esc(name)+"</h2><p class='muted'>"+esc([value("job"),contact].filter(Boolean).join(" · "))+"</p>"+section("Profil","summary")+section("Expériences professionnelles","experience")+section("Compétences","skills")+section("Formations et diplômes","education");
+ document.getElementById("preview").innerHTML=html;
+}
+document.getElementById("update").addEventListener("click",update);
+document.getElementById("print").addEventListener("click",()=>{update();window.print()});
+document.getElementById("clear").addEventListener("click",()=>{fields.forEach(id=>document.getElementById(id).value="");update()});
+fields.forEach(id=>document.getElementById(id).addEventListener("input",update));
+</script>
+</body>
+</html>
