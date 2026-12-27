@@ -34,3 +34,29 @@
 - **Plan de formation** — Créer un mini-plan de formation (`28-plan-formation.html`)
 - **Checklist déplacement pro** — Préparer un déplacement professionnel (`29-checklist-voyage-pro.html`)
 - **Mini CRM local** — Garder une liste de prospects dans le navigateur (`30-mini-crm.html`)
+
+## Accéder aux outils
+
+- **Site web :** https://vicocherion-del.github.io/smallbiz-tools-/
+- **Dépôt :** https://github.com/vicocherion-del/smallbiz-tools-
+
+## Utilisation
+
+1. Ouvrir le site dans un navigateur récent.
+2. Choisir un outil depuis le catalogue ou utiliser la recherche.
+3. Renseigner les champs et lancer le calcul ou la génération.
+4. Copier ou imprimer le résultat lorsque cette option est proposée.
+
+Les outils fonctionnent côté navigateur et ne nécessitent pas de compte. Le mini CRM enregistre les prospects dans le stockage local du navigateur utilisé : les données ne sont pas synchronisées entre appareils. Ne pas utiliser un appareil partagé sans protéger son accès et exporter/sauvegarder les données importantes.
+
+## À savoir
+
+- Les résultats sont des estimations ou des modèles à vérifier avant toute utilisation professionnelle.
+- Les modèles de devis et de facture ne garantissent pas, à eux seuls, la conformité aux obligations légales et fiscales.
+- Le calculateur de TVA nécessite de choisir le taux adapté à l’opération concernée.
+- Le calculateur de frais kilométriques utilise le coût au kilomètre saisi par l’utilisateur ; il ne détermine pas automatiquement un barème fiscal.
+- Aucun outil ne remplace un conseil comptable, juridique ou fiscal adapté à la situation.
+
+## Maintenance
+
+Le site est publié avec GitHub Pages. Les fichiers HTML sont autonomes ; aucune installation ni dépendance serveur n’est requise.
