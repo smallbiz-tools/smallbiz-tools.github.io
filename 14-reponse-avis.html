@@ -17,6 +17,6 @@ function generate(){
  const opening=tone.toLowerCase().includes("chaleur")?"Un grand merci pour votre retour !":tone.toLowerCase().includes("formel")?"Nous vous remercions pour votre commentaire.":"Merci d’avoir pris le temps de partager votre expérience.";
  out(`Bonjour,\n\n${opening} au sujet de ${v(0)}. Nous avons bien pris connaissance de votre message : « ${v(1)} ».\n\nNous souhaitons comprendre votre expérience et trouver une solution. Vous pouvez nous contacter directement afin que nous puissions échanger.\n\nBien cordialement.`);
 }
-async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
+async async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
