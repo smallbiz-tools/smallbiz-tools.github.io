@@ -11,7 +11,14 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){const s=n(0)-n(1)-n(2);out(`Solde estimé : ${money(s)}\n${s>=0?'Budget positif':'Dépenses supérieures aux revenus'}`);}
+function generate(){
+ const raw=[v(0),v(1),v(2)];
+ if(raw.some(x=>x==="")){out("Erreur : renseignez les revenus et les deux catégories de dépenses.");return;}
+ const [income,fixed,variable]=raw.map(Number);
+ if(![income,fixed,variable].every(x=>Number.isFinite(x)&&x>=0)){out("Erreur : saisissez uniquement des montants positifs ou nuls.");return;}
+ const balance=income-fixed-variable;
+ out(`Revenus : ${money(income)}\nDépenses fixes : ${money(fixed)}\nDépenses variables : ${money(variable)}\nTotal dépenses : ${money(fixed+variable)}\nSolde mensuel estimé : ${money(balance)}\n${balance>=0?"Budget positif":"Dépenses supérieures aux revenus"}`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
