@@ -16,6 +16,6 @@ function generate(){
  if([0,1,2,3].some(i=>!v(i))){out("Erreur : renseignez le sujet, le public cible, l’offre et l’appel à l’action.");return;}
  out(`${v(0)}\n\nPour ${v(1)} : ${v(2)}.\n\nEnvie d’en savoir plus ? ${v(3)}\n\n#entreprise #solution #professionnel`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
