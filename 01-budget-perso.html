@@ -19,6 +19,6 @@ function generate(){
  const balance=income-fixed-variable;
  out(`Revenus : ${money(income)}\nDépenses fixes : ${money(fixed)}\nDépenses variables : ${money(variable)}\nTotal dépenses : ${money(fixed+variable)}\nSolde mensuel estimé : ${money(balance)}\n${balance>=0?"Budget positif":"Dépenses supérieures aux revenus"}`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
