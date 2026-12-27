@@ -16,6 +16,6 @@ function generate(){
  if(!Number.isFinite(h)||!Number.isFinite(rate)||h<0||rate<0){out("Erreur : heures et tarif doivent être positifs ou nuls.");return;}
  out(`Temps facturable : ${h} h\nTarif horaire : ${money(rate)}\nMontant estimé : ${money(h*rate)}`);
 }
-async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
+async async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
