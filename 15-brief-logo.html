@@ -12,7 +12,10 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`BRIEF IDENTITÉ VISUELLE\nMarque : ${v(0)}\nSecteur : ${v(1)}\nValeurs : ${v(2)}\nCouleurs souhaitées : ${v(3)}\n\nLivrables à définir : logo principal, déclinaisons, palette, typographies et règles d’usage.`);}
+function generate(){
+ if([0,1,2,3].some(i=>!v(i))){out("Erreur : renseignez la marque, le secteur, les valeurs et les couleurs souhaitées.");return;}
+ out(`BRIEF IDENTITÉ VISUELLE\nMarque : ${v(0)}\nSecteur : ${v(1)}\nValeurs : ${v(2)}\nCouleurs souhaitées : ${v(3)}\n\nLivrables à définir : logo principal, déclinaisons, palette, typographies et règles d’usage.\n\nÀ préciser avec le graphiste : publics visés, concurrents, usages du logo, contraintes techniques et exemples de styles appréciés.`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
