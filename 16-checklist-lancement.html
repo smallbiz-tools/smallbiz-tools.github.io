@@ -16,6 +16,6 @@ function generate(){
  if(Number.isNaN(date.getTime())){out("Erreur : la date cible est invalide.");return;}
  out(`CHECKLIST — ${v(0)}\nDate cible : ${new Intl.DateTimeFormat("fr-FR").format(date)}\n\n☐ Définir l’offre et le public\n☐ Vérifier le nom et les disponibilités\n☐ Préparer le produit et les tarifs\n☐ Vérifier les obligations administratives et légales applicables\n☐ Créer une page de présentation\n☐ Tester le parcours client et le paiement\n☐ Préparer le support client\n☐ Suivre les résultats après lancement`);
 }
-async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
+async async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
