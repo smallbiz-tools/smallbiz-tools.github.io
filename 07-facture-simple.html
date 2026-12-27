@@ -12,7 +12,14 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`FACTURE\nÉmetteur : ${v(0)}\nClient : ${v(1)}\nN° : ${v(2)}\nMontant : ${money(n(3))}\n\nCompléter les mentions obligatoires applicables avant émission.`);}
+function generate(){
+ const issuer=v(0),client=v(1),number=v(2),rawAmount=v(3);
+ if(!issuer||!client||!number||rawAmount===""){out("Erreur : renseignez l’émetteur, le client, le numéro et le montant.");return;}
+ const amount=Number(rawAmount);
+ if(!Number.isFinite(amount)||amount<0){out("Erreur : le montant doit être un nombre positif ou nul.");return;}
+ const today=new Intl.DateTimeFormat("fr-FR").format(new Date());
+ out(`FACTURE\nDate : ${today}\nÉmetteur : ${issuer}\nClient : ${client}\nN° : ${number}\nMontant saisi : ${money(amount)}\n\nATTENTION : modèle simplifié. Compléter et vérifier toutes les mentions légales et fiscales obligatoires (coordonnées, identifiants, échéance, TVA ou mention d’exonération, pénalités, etc.) avant émission. Ce document ne garantit pas à lui seul la conformité d’une facture.`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
