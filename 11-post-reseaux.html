@@ -12,7 +12,10 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`${v(0)}\n\nPour ${v(1)} : ${v(2)}.\n\nEnvie d’en savoir plus ? ${v(3)}\n\n#entreprise #solution #professionnel`);}
+function generate(){
+ if([0,1,2,3].some(i=>!v(i))){out("Erreur : renseignez le sujet, le public cible, l’offre et l’appel à l’action.");return;}
+ out(`${v(0)}\n\nPour ${v(1)} : ${v(2)}.\n\nEnvie d’en savoir plus ? ${v(3)}\n\n#entreprise #solution #professionnel`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
