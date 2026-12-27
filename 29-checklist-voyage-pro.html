@@ -16,6 +16,6 @@ function generate(){
  if(Number.isNaN(date.getTime())){out("Erreur : la date de départ est invalide.");return;}
  out(`DÉPLACEMENT PROFESSIONNEL — ${v(0)}\nDépart : ${new Intl.DateTimeFormat("fr-FR").format(date)}\n\n☐ Vérifier les réservations de transport\n☐ Confirmer l’hébergement\n☐ Préparer pièce d’identité et documents requis\n☐ Enregistrer billets et confirmations\n☐ Préparer agenda et coordonnées\n☐ Charger téléphone et matériel\n☐ Prévoir les justificatifs de dépenses\n☐ Vérifier les conditions d’accès et formalités locales`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
