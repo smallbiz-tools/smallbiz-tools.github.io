@@ -33,12 +33,14 @@
   .faq h3{font-size:1rem;margin:0 0 5px}
   .faq p{margin:0;color:#cbd5e1}
   .retour{color:#bae6fd;text-decoration:none;font-size:.92rem}
+.partager{display:inline-block;margin:12px 0 0;padding:9px 13px;border:1px solid #64748b;border-radius:9px;background:transparent;color:#e2e8f0;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
 <main>\n  <a class="retour" href="index.html">← Retour aux outils gratuits</a>
   <h1>CV professionnel + lettre de motivation</h1>
   <p>Un CV clair, propre et adapté au poste que vous visez, accompagné d'une lettre de motivation personnalisée. Pas de modèle copié-collé : vos expériences sont mises en valeur avec des mots simples et professionnels.</p>
+  <button class="partager" type="button" id="shareButton">Partager cette offre</button>
 
   <div class="points"><div class="point"><strong>Un paiement unique</strong>19 € · Pas d’abonnement</div><div class="point"><strong>Deux documents</strong>CV + lettre de motivation</div><div class="point"><strong>Adapté au poste visé</strong>Vos informations servent à personnaliser la candidature</div></div>\n\n  <div class="carte">
     <div class="prix">19 €</div>
@@ -76,6 +78,18 @@
     "availability":"https://schema.org/InStock"
   }
 }
+</script>
+<script>
+document.getElementById("shareButton")?.addEventListener("click", async () => {
+  const data = {title: document.title, text: "CV professionnel + lettre de motivation personnalisée — 19 €", url: location.href};
+  try {
+    if (navigator.share) await navigator.share(data);
+    else if (navigator.clipboard) { await navigator.clipboard.writeText(location.href); alert("Lien de l’offre copié."); }
+    else alert("Copiez le lien depuis la barre d’adresse de votre navigateur.");
+  } catch (error) {
+    if (error.name !== "AbortError") alert("Le partage n’a pas abouti. Vous pouvez copier le lien depuis la barre d’adresse.");
+  }
+});
 </script>
 </body>
 </html>
