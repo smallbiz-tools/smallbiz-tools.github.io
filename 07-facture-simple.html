@@ -20,6 +20,6 @@ function generate(){
  const today=new Intl.DateTimeFormat("fr-FR").format(new Date());
  out(`FACTURE\nDate : ${today}\nÉmetteur : ${issuer}\nClient : ${client}\nN° : ${number}\nMontant saisi : ${money(amount)}\n\nATTENTION : modèle simplifié. Compléter et vérifier toutes les mentions légales et fiscales obligatoires (coordonnées, identifiants, échéance, TVA ou mention d’exonération, pénalités, etc.) avant émission. Ce document ne garantit pas à lui seul la conformité d’une facture.`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
