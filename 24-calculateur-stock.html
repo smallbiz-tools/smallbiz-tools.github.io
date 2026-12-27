@@ -11,7 +11,14 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){const r=n(0)-n(1);out(`Stock restant : ${r}\n${r<=n(2)?'Alerte : seuil de réapprovisionnement atteint':'Stock au-dessus du seuil'}`);}
+function generate(){
+ if([0,1,2].some(i=>v(i)==="")){out("Erreur : renseignez le stock initial, les sorties et le seuil minimum.");return;}
+ const initial=n(0),sold=n(1),threshold=n(2);
+ if(![initial,sold,threshold].every(x=>Number.isFinite(x)&&x>=0)){out("Erreur : les quantités doivent être positives ou nulles.");return;}
+ if(sold>initial){out("Erreur : les sorties ne peuvent pas dépasser le stock initial.");return;}
+ const remaining=initial-sold;
+ out(`Stock initial : ${initial}\nSorties : ${sold}\nStock restant : ${remaining}\nSeuil minimum : ${threshold}\n${remaining<=threshold?"ALERTE : seuil de réapprovisionnement atteint.":"Stock au-dessus du seuil."}`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
