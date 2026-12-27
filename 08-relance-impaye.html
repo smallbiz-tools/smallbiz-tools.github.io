@@ -21,6 +21,6 @@ function generate(){
  const due=new Intl.DateTimeFormat("fr-FR").format(date);
  out(`Objet : Relance de paiement — facture ${invoice}\n\nBonjour ${client},\n\nSauf erreur de notre part, la facture ${invoice} d’un montant de ${money(amount)}, arrivée à échéance le ${due}, semble rester impayée à ce jour.\n\nPourriez-vous nous confirmer sa date de règlement ou nous signaler si le paiement a déjà été effectué ?\n\nJe vous remercie par avance.\n\nCordialement,\n[Votre nom]`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
