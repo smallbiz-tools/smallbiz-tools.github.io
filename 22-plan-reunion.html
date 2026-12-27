@@ -11,7 +11,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`ORDRE DU JOUR\nSujet : ${v(0)}\nParticipants : ${v(1)}\nDurée : ${v(2)} minutes\n\n1. Objectif et contexte\n2. Points à traiter\n3. Décisions à prendre\n4. Actions, responsables et échéances\n5. Synthèse`);}
+function generate(){
+ if(!v(0)||!v(1)||v(2)===""){out("Erreur : renseignez le sujet, les participants et la durée.");return;}
+ const duration=Number(v(2));
+ if(!Number.isInteger(duration)||duration<=0){out("Erreur : la durée doit être un nombre entier de minutes supérieur à zéro.");return;}
+ out(`ORDRE DU JOUR\nSujet : ${v(0)}\nParticipants : ${v(1)}\nDurée : ${duration} minutes\n\n1. Objectif et contexte\n2. Points à traiter\n3. Décisions à prendre\n4. Actions, responsables et échéances\n5. Synthèse`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
