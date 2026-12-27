@@ -10,7 +10,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`CHECKLIST — ${v(0)}\nDate cible : ${v(1)}\n\n☐ Définir l’offre et le public\n☐ Vérifier le nom et les disponibilités\n☐ Préparer le produit et les tarifs\n☐ Créer une page de présentation\n☐ Tester le parcours client\n☐ Préparer le support client\n☐ Suivre les résultats après lancement`);}
+function generate(){
+ if(!v(0)||!v(1)){out("Erreur : renseignez le nom du projet et la date cible.");return;}
+ const date=new Date(v(1)+"T12:00:00");
+ if(Number.isNaN(date.getTime())){out("Erreur : la date cible est invalide.");return;}
+ out(`CHECKLIST — ${v(0)}\nDate cible : ${new Intl.DateTimeFormat("fr-FR").format(date)}\n\n☐ Définir l’offre et le public\n☐ Vérifier le nom et les disponibilités\n☐ Préparer le produit et les tarifs\n☐ Vérifier les obligations administratives et légales applicables\n☐ Créer une page de présentation\n☐ Tester le parcours client et le paiement\n☐ Préparer le support client\n☐ Suivre les résultats après lancement`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
