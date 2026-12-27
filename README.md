@@ -1,0 +1,36 @@
+# Portefeuille de 30 micro-outils numériques
+
+30 outils autonomes en français, utilisables localement dans un navigateur, sans compte ni serveur.
+
+## Outils inclus
+
+- **Budget personnel** — Suivre revenus, dépenses et solde mensuel (`01-budget-perso.html`)
+- **Calculateur de prix de vente** — Calculer un prix avec marge cible (`02-prix-de-vente.html`)
+- **Convertisseur HT TTC** — Calculer HT, TVA et TTC (`03-convertisseur-tva.html`)
+- **Calculateur de remise** — Calculer prix remisé et économie (`04-calculateur-remise.html`)
+- **Calculateur de marge** — Marge brute et taux de marge (`05-calculateur-marge.html`)
+- **Devis express** — Créer un devis simple imprimable (`06-devis-express.html`)
+- **Facture simple** — Créer une facture simple imprimable (`07-facture-simple.html`)
+- **Relance impayé** — Rédiger une relance de paiement (`08-relance-impaye.html`)
+- **Bio professionnelle** — Générer une bio courte professionnelle (`09-generateur-bio.html`)
+- **Description produit** — Rédiger une fiche produit structurée (`10-description-produit.html`)
+- **Post réseaux sociaux** — Créer un post promotionnel (`11-post-reseaux.html`)
+- **Calendrier éditorial** — Générer 7 idées de publications (`12-calendrier-contenu.html`)
+- **Email commercial** — Préparer un email de prospection personnalisé (`13-email-commercial.html`)
+- **Réponse avis client** — Préparer une réponse à un avis client (`14-reponse-avis.html`)
+- **Brief identité visuelle** — Structurer un brief créatif (`15-brief-logo.html`)
+- **Checklist lancement** — Créer une checklist de lancement d'activité (`16-checklist-lancement.html`)
+- **Suivi objectifs** — Calculer progression vers un objectif (`17-suivi-objectifs.html`)
+- **Calculateur temps facturable** — Convertir heures et tarif en montant (`18-calculateur-temps.html`)
+- **Calculateur frais kilométriques** — Estimer les frais d'un trajet (`19-calculateur-frais.html`)
+- **Comparateur de deux offres** — Comparer deux propositions chiffrées (`20-comparateur-offres.html`)
+- **Générateur FAQ** — Créer une FAQ à partir de questions (`21-generateur-faq.html`)
+- **Plan de réunion** — Préparer un ordre du jour (`22-plan-reunion.html`)
+- **Compte-rendu rapide** — Structurer les notes d'une réunion (`23-compte-rendu.html`)
+- **Calculateur de stock** — Estimer stock restant et seuil de réapprovisionnement (`24-calculateur-stock.html`)
+- **Taux de conversion** — Calculer le taux de conversion (`25-calculateur-conversion.html`)
+- **Coût par acquisition** — Calculer CPA et coût par clic (`26-calculateur-cout-pub.html`)
+- **Générateur de slogans** — Proposer des pistes de slogans (`27-generateur-slogan.html`)
+- **Plan de formation** — Créer un mini-plan de formation (`28-plan-formation.html`)
+- **Checklist déplacement pro** — Préparer un déplacement professionnel (`29-checklist-voyage-pro.html`)
+- **Mini CRM local** — Garder une liste de prospects dans le navigateur (`30-mini-crm.html`)
