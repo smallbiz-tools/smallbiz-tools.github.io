@@ -15,6 +15,6 @@ function generate(){
  if([0,1,2].some(i=>!v(i))){out("Erreur : renseignez le sujet, le niveau et la durée disponible.");return;}
  out(`PLAN DE FORMATION — ${v(0)}\nNiveau : ${v(1)}\nDurée disponible : ${v(2)}\n\n1. Définir les objectifs pédagogiques\n2. Diagnostiquer le niveau initial\n3. Module 1 : fondamentaux\n4. Module 2 : mise en pratique\n5. Exercice d’application\n6. Évaluation des acquis et prochaines étapes\n\nAdapter le contenu et le rythme au public et à la durée réelle.`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
