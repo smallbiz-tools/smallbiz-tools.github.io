@@ -16,6 +16,6 @@ function generate(){
  const ideas=["Conseil pratique","Erreur fréquente à éviter","Coulisses de votre activité","Question à la communauté","Présentation d’un bénéfice","Exemple ou étude de cas","Récapitulatif de la semaine"];
  out(`Calendrier éditorial — ${v(0)}\nRéseau : ${v(1)}\n\n`+days.map((d,i)=>`${d} — ${ideas[i]} sur ${v(0)}`).join("\n"));
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
