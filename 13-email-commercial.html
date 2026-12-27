@@ -12,7 +12,10 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`Objet : Une idée pour ${v(1)}\n\nBonjour ${v(0)},\n\nJe vous contacte car je propose ${v(2)}. Cela pourrait vous aider à ${v(3)}.\n\nSeriez-vous disponible pour en discuter ?\n\nBien cordialement,\n[Votre nom]\n\nÀ personnaliser et envoyer uniquement à un contact pertinent.`);}
+function generate(){
+ if([0,1,2,3].some(i=>!v(i))){out("Erreur : renseignez le destinataire, l’entreprise, l’offre et le bénéfice proposé.");return;}
+ out(`Objet : Une idée pour ${v(1)}\n\nBonjour ${v(0)},\n\nJe vous contacte car je propose ${v(2)}. Cela pourrait vous aider à ${v(3)}.\n\nSeriez-vous disponible pour en discuter ?\n\nBien cordialement,\n[Votre nom]\n\nÀ personnaliser et envoyer uniquement à un contact pertinent, dans le respect des règles applicables à la prospection.`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
