@@ -16,6 +16,6 @@ function generate(){
  if(!Number.isFinite(goal)||!Number.isFinite(done)||goal<=0||done<0){out("Erreur : l’objectif doit être supérieur à zéro et le réalisé positif ou nul.");return;}
  out(`Objectif : ${money(goal)}\nRéalisé : ${money(done)}\nProgression : ${(done/goal*100).toFixed(1)} %\nReste à atteindre : ${money(Math.max(0,goal-done))}\n${done>=goal?"Objectif atteint ou dépassé.":"Objectif en cours."}`);
 }
-function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
+async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
