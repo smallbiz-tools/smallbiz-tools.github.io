@@ -12,7 +12,12 @@ const v=i=>document.getElementById('f'+i).value.trim();
 const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
 const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
 const out=x=>document.getElementById('result').textContent=x;
-function generate(){out(`${v(0)} est ${v(1)} spécialisé(e) en ${v(2)}. Avec ${v(3)} années d’expérience, ${v(0)} accompagne ses clients avec une approche pragmatique et orientée résultats.`);}
+function generate(){
+ if([0,1,2,3].some(i=>!v(i))){out("Erreur : complétez le nom, le métier, la spécialité et les années d’expérience.");return;}
+ const years=Number(v(3));
+ if(!Number.isInteger(years)||years<0){out("Erreur : les années d’expérience doivent être un nombre entier positif ou nul.");return;}
+ out(`${v(0)} est ${v(1)} spécialisé(e) en ${v(2)}. Avec ${years} année(s) d’expérience, ${v(0)} accompagne ses clients avec une approche pragmatique et orientée résultats.`);
+}
 function copyResult(){navigator.clipboard?.writeText(document.getElementById('result').textContent)}
 function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
 </script></body></html>
