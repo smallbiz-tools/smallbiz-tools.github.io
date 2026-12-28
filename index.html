@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="31 micro-outils gratuits pour gérer son activité : budget, devis, factures, marketing, organisation et suivi commercial. Sans compte.">
+<meta name="description" content="SmallBiz Tools : 31 outils numériques gratuits pour les entrepreneurs et indépendants. Devis, factures simples, calcul de marge, marketing et organisation. Sans compte.">
 <link rel="canonical" href="https://vicocherion-del.github.io/smallbiz-tools-/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vicocherion-del.github.io/smallbiz-tools-/">
-<meta property="og:title" content="MicroOutils — 31 outils gratuits pour votre activité">
-<meta property="og:description" content="Des outils gratuits pour gérer votre budget, créer devis et factures, développer votre marketing et suivre vos prospects. Sans compte.">
+<meta property="og:title" content="SmallBiz Tools — 31 outils gratuits pour votre activité">
+<meta property="og:description" content="Découvrez 31 outils gratuits pour gérer votre activité : devis, factures simples, calculs, marketing et organisation. Sans compte.">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#102c31">
-<title>MicroOutils — 31 outils gratuits pour votre activité</title>
+<meta name="theme-color" content="#071b33">
+<title>SmallBiz Tools — 31 outils gratuits pour votre activité</title>
 <style>
-:root{--ink:#17232d;--muted:#60717a;--line:#dce4e8;--bg:#f3f6f7;--paper:#fff;--brand:#126b5c;--soft:#e7f3f0}
+:root{--ink:#17232d;--muted:#60717a;--line:#dce4e8;--bg:#f3f6f7;--paper:#fff;--brand:#007fbd;--soft:#e4f7ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
 header{background:#102c31;color:#fff;padding:42px 20px 36px}header .wrap,main,footer .wrap{max-width:1080px;margin:auto}
-.kicker{color:#a8d7ca;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800}
+.kicker{color:#67dff5;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800}
 h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0;max-width:760px}
 header p{max-width:700px;color:#d4e4e0;margin:0}
 main{padding:24px 18px 54px}
@@ -37,7 +37,7 @@ footer{padding:22px 18px;color:var(--muted);font-size:13px}footer .wrap{border-t
 .offer{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin:0 0 22px;padding:20px;background:#102c31;color:#fff;border-radius:16px}
 .offer p{margin:5px 0 0;color:#d4e4e0;font-size:14px}
 .offer h2{margin:0;color:#fff}
-.offer a{display:inline-block;white-space:nowrap;background:#a8d7ca;color:#102c31;text-decoration:none;font-weight:800;border-radius:9px;padding:12px 16px}
+.offer a{display:inline-block;white-space:nowrap;background:#67dff5;color:#071b33;text-decoration:none;font-weight:800;border-radius:9px;padding:12px 16px}
 .offer a:focus-visible{outline:3px solid #126b5c;outline-offset:3px}
 @media(max-width:600px){.offer{grid-template-columns:1fr}.offer a{text-align:center}}\n.guide{margin:0 0 22px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .guide a{font-weight:800;color:var(--brand)}
@@ -93,9 +93,9 @@ footer{padding:22px 18px;color:var(--muted);font-size:13px}footer .wrap{border-t
 <article class="card"><span class="number">31 · CANDIDATURE</span><h2>Créateur de CV gratuit</h2><p>Préparer un CV simple, le prévisualiser et l’imprimer en PDF depuis votre navigateur.</p><a class="open" href="31-createur-cv.html">Créer mon CV →</a></article>
 </div>
 <p class="empty" id="empty">Aucun outil ne correspond à cette recherche.</p>
-<div class="info"><strong>Confidentialité :</strong> les outils sont conçus pour fonctionner dans votre navigateur, sans compte. Les données saisies restent sur votre appareil, sauf indication contraire affichée dans un outil. Vérifiez toujours les règles comptables et fiscales applicables à votre situation.</div>
+<div class="info"><strong>Confidentialité :</strong> les outils sont conçus pour fonctionner dans votre navigateur, sans compte. Les données saisies restent sur votre appareil, sauf indication contraire affichée dans un outil. <strong>Important :</strong> les outils de devis et de facture créent des documents simples à préparer ou imprimer ; ils ne constituent pas une plateforme agréée de facturation électronique et ne garantissent pas la conformité réglementaire. Vérifiez les obligations applicables à votre activité.</div>
 </main>
-<footer><div class="wrap">MicroOutils · 31 outils gratuits pour les indépendants et petites activités.</div></footer>
+<footer><div class="wrap">SmallBiz Tools · 31 outils gratuits pour les indépendants et petites activités.</div></footer>
 <script>
 const search=document.getElementById("search"),cards=[...document.querySelectorAll(".card")],count=document.getElementById("count"),empty=document.getElementById("empty");
 search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("fr");let visible=0;cards.forEach(card=>{const show=card.textContent.toLocaleLowerCase("fr").includes(q);card.hidden=!show;if(show)visible++});count.textContent=visible+" outil"+(visible>1?"s":"");empty.style.display=visible?"none":"block"});
