@@ -1,6 +1,6 @@
 # Portefeuille de 31 micro-outils numériques
 
-30 outils autonomes en français, utilisables localement dans un navigateur, sans compte ni serveur.
+31 outils autonomes en français, utilisables localement dans un navigateur, sans compte ni serveur.
 
 ## Outils inclus
 
@@ -63,3 +63,8 @@ Les outils fonctionnent côté navigateur et ne nécessitent pas de compte. Le m
 Le site est publié avec GitHub Pages. Les fichiers HTML sont autonomes ; aucune installation ni dépendance serveur n’est requise.
 
 Après une première visite en ligne de la page d’accueil, un service worker met en cache les 30 pages pour permettre leur ouverture hors connexion sur les navigateurs compatibles. La mise à jour du cache se fait automatiquement lorsque le réseau est disponible.
+
+
+## Offres et tarifs
+
+La page [Offres et tarifs](https://vicocherion-del.github.io/smallbiz-tools-/offres.html) présente les tarifs de lancement envisagés pour de futures éditions enrichies. Les 31 versions de base restent gratuites. Les éditions Premium et les packs ne sont pas encore commercialisés ; ne pas présenter leurs tarifs comme des produits déjà disponibles.
