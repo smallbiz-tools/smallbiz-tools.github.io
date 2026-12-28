@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Gestion Entrepreneur gratuit — SmallBiz Tools</title>
+<meta name="description" content="Un kit gratuit pour préparer vos devis, suivre vos dépenses et rédiger vos relances clients. Fonctionne localement dans votre navigateur.">
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#182a36;font:16px/1.55 system-ui,sans-serif}header{background:#123b50;color:#fff;padding:30px 18px}header div,main{max-width:980px;margin:auto}h1{font-size:clamp(28px,5vw,42px);margin:0}header p{max-width:760px;color:#d9e8ef}.wrap{max-width:980px;margin:22px auto;padding:0 16px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs button,button{border:0;border-radius:9px;padding:11px 15px;background:#075e78;color:#fff;font-weight:700;cursor:pointer}.tabs button[aria-selected=true]{background:#123b50}.tabs button.secondary,button.secondary{background:#e2edf1;color:#173545}.panel,.card{background:#fff;border:1px solid #d9e4e9;border-radius:14px;padding:18px;margin-bottom:16px}.panel[hidden]{display:none}label{display:block;font-weight:650;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #aebfc8;border-radius:8px;font:inherit}textarea{min-height:90px} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.result{white-space:pre-wrap;background:#f6fafb;border:1px dashed #b8cbd3;padding:14px;border-radius:9px;min-height:75px}.muted{color:#5d707b;font-size:14px}.warning{background:#fff5df;border-left:4px solid #d39a2e;padding:12px;border-radius:7px}.line{display:flex;gap:8px;align-items:end}.line>*{flex:1}footer{max-width:980px;margin:30px auto;padding:0 16px 30px;color:#5d707b;font-size:13px}@media(max-width:620px){.grid{grid-template-columns:1fr}.line{display:block}}@media print{header,.tabs,.no-print,footer{display:none!important}.panel[hidden]{display:none!important}.panel{border:0;padding:0}.wrap{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div><h1>Kit Gestion Entrepreneur</h1><p>Un espace pratique pour préparer vos documents commerciaux, suivre vos dépenses et relancer vos clients. Gratuit, sans compte et utilisable dans votre navigateur.</p></div></header>
+<main class="wrap">
+<p class="warning"><strong>Important :</strong> les modèles de devis et de facture sont des aides de préparation, pas des documents garantis conformes. Vérifiez les mentions légales et fiscales applicables à votre situation avant tout envoi. Les données restent dans ce navigateur ; exportez-les pour les conserver.</p>
+<nav class="tabs no-print" role="tablist" aria-label="Outils du kit">
+<button role="tab" aria-selected="true" aria-controls="devis" data-tab="devis">Devis</button>
+<button role="tab" aria-selected="false" aria-controls="suivi" data-tab="suivi">Suivi des dépenses</button>
+<button role="tab" aria-selected="false" aria-controls="relance" data-tab="relance">Relance client</button>
+<button role="tab" aria-selected="false" aria-controls="check" data-tab="check">Checklist</button>
+</nav>
+<section class="panel" id="devis" role="tabpanel">
+<div class="card"><h2>Préparer un devis simple</h2>
+<div class="grid"><div><label for="issuer">Votre nom / entreprise</label><input id="issuer" maxlength="120"></div><div><label for="client">Nom du client</label><input id="client" maxlength="120"></div><div><label for="number">Référence du devis</label><input id="number" maxlength="40" placeholder="DEV-2026-001"></div><div><label for="validity">Valable jusqu’au</label><input id="validity" type="date"></div></div>
+<label for="work">Description de la prestation</label><textarea id="work" maxlength="1000"></textarea>
+<div class="grid"><div><label for="qty">Quantité</label><input id="qty" type="number" min="0.01" step="0.01" value="1"></div><div><label for="unit">Prix unitaire HT (€)</label><input id="unit" type="number" min="0" step="0.01"></div><div><label for="vat">TVA (%) — si applicable</label><input id="vat" type="number" min="0" max="100" step="0.01" value="0"></div><div><label for="terms">Conditions / délai</label><input id="terms" maxlength="250" placeholder="Ex. paiement à 30 jours"></div></div>
+<div class="actions no-print"><button id="makeQuote">Calculer le devis</button><button class="secondary" id="printQuote">Imprimer / PDF</button><button class="secondary" id="copyQuote">Copier</button></div></div>
+<div class="card"><h3>Aperçu</h3><div id="quoteOut" class="result" aria-live="polite">Complétez les champs puis cliquez sur « Calculer le devis ».</div></div>
+</section>
+<section class="panel" id="suivi" role="tabpanel" hidden>
+<div class="card"><h2>Suivi simple des dépenses</h2>
+<div class="grid"><div><label for="expenseDate">Date</label><input id="expenseDate" type="date"></div><div><label for="expenseName">Libellé</label><input id="expenseName" maxlength="120" placeholder="Ex. abonnement logiciel"></div><div><label for="expenseAmount">Montant (€)</label><input id="expenseAmount" type="number" min="0.01" step="0.01"></div><div><label for="expenseCategory">Catégorie</label><select id="expenseCategory"><option>Fournitures</option><option>Transport</option><option>Logiciels</option><option>Communication</option><option>Autre</option></select></div></div>
+<div class="actions no-print"><button id="addExpense">Ajouter la dépense</button><button class="secondary" id="exportExpenses">Exporter CSV</button><button class="secondary" id="clearExpenses">Effacer les dépenses</button></div>
+<p id="expenseTotal"><strong>Total enregistré : 0,00 €</strong></p><div id="expenseList" class="result">Aucune dépense enregistrée.</div></div>
+</section>
+<section class="panel" id="relance" role="tabpanel" hidden>
+<div class="card"><h2>Rédiger une relance client</h2>
+<div class="grid"><div><label for="debtor">Nom du client</label><input id="debtor" maxlength="120"></div><div><label for="invoiceRef">Référence facture</label><input id="invoiceRef" maxlength="50"></div><div><label for="amountDue">Montant dû (€)</label><input id="amountDue" type="number" min="0" step="0.01"></div><div><label for="dueDate">Date d’échéance</label><input id="dueDate" type="date"></div></div>
+<div class="actions no-print"><button id="makeReminder">Générer la relance</button><button class="secondary" id="copyReminder">Copier</button></div><div id="reminderOut" class="result" aria-live="polite">Votre message apparaîtra ici.</div></div>
+</section>
+<section class="panel" id="check" role="tabpanel" hidden>
+<div class="card"><h2>Checklist avant d’envoyer un devis ou une facture</h2><p class="muted">Cochez les vérifications utiles. Votre progression est conservée sur cet appareil.</p>
+<div id="checks">
+<label><input type="checkbox" data-check="1"> Identité et coordonnées des parties vérifiées</label>
+<label><input type="checkbox" data-check="2"> Référence et date du document renseignées</label>
+<label><input type="checkbox" data-check="3"> Description précise de la prestation ou du produit</label>
+<label><input type="checkbox" data-check="4"> Quantités, prix et totaux recalculés</label>
+<label><input type="checkbox" data-check="5"> TVA ou mention d’exonération vérifiée selon la situation</label>
+<label><input type="checkbox" data-check="6"> Conditions de paiement et échéance précisées</label>
+<label><input type="checkbox" data-check="7"> Mentions légales applicables vérifiées</label>
+<label><input type="checkbox" data-check="8"> Copie du document sauvegardée</label>
+</div><div class="actions no-print"><button class="secondary" id="resetChecks">Réinitialiser la checklist</button></div></div>
+</section>
+</main>
+<footer>SmallBiz Tools — Kit gratuit fourni à titre pratique. Les informations saisies sont stockées localement dans le navigateur, sans synchronisation ni envoi à un serveur. Pensez à exporter vos données avant de changer d’appareil ou d’effacer les données du navigateur.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
+const safeCsv=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.tab)}));
+function quoteText(){const issuer=$('issuer').value.trim(),client=$('client').value.trim(),ref=$('number').value.trim(),work=$('work').value.trim(),q=Number($('qty').value),u=Number($('unit').value),v=Number($('vat').value),valid=$('validity').value,terms=$('terms').value.trim();if(!issuer||!client||!ref||!work||$('qty').value===''||$('unit').value===''||$('vat').value===''||!Number.isFinite(q)||q<=0||!Number.isFinite(u)||u<0||!Number.isFinite(v)||v<0||v>100)throw Error('Complétez les champs obligatoires avec des valeurs valides.');const ht=q*u,tax=ht*v/100;return 'DEVIS — '+ref+'\nÉmetteur : '+issuer+'\nClient : '+client+'\nDate : '+new Intl.DateTimeFormat('fr-FR').format(new Date())+'\nValidité : '+(valid||'À préciser')+'\n\nPrestation : '+work+'\nQuantité : '+q+'\nPrix unitaire HT : '+money(u)+'\nTotal HT : '+money(ht)+'\nTVA ('+v+' %) : '+money(tax)+'\nTOTAL TTC indicatif : '+money(ht+tax)+'\n\nConditions : '+(terms||'À préciser')+'\n\nModèle indicatif à compléter et vérifier avant envoi.'}
+$('makeQuote').addEventListener('click',()=>{try{$('quoteOut').textContent=quoteText()}catch(e){$('quoteOut').textContent=e.message}});
+$('printQuote').addEventListener('click',()=>{try{$('quoteOut').textContent=quoteText();window.print()}catch(e){$('quoteOut').textContent=e.message}});
+$('copyQuote').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('quoteOut').textContent)}catch(e){alert('Copie indisponible : sélectionnez le texte.') }});
+const STORE='smallbiz_kit_expenses_v1';let expenses=[];try{expenses=JSON.parse(localStorage.getItem(STORE)||'[]');if(!Array.isArray(expenses))expenses=[]}catch(e){expenses=[]}
+function renderExpenses(){$('expenseTotal').textContent='Total enregistré : '+money(expenses.reduce((s,x)=>s+x.amount,0));$('expenseList').textContent=expenses.length?expenses.map(x=>x.date+' — '+x.name+' — '+x.category+' — '+money(x.amount)).join('\n'):'Aucune dépense enregistrée.';localStorage.setItem(STORE,JSON.stringify(expenses))}
+$('addExpense').addEventListener('click',()=>{const date=$('expenseDate').value,name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value);if(!date||!name||$('expenseAmount').value===''||!Number.isFinite(amount)||amount<=0){alert('Renseignez une date, un libellé et un montant supérieur à zéro.');return}expenses.push({date,name,amount,category:$('expenseCategory').value});$('expenseName').value='';$('expenseAmount').value='';renderExpenses()});
+$('exportExpenses').addEventListener('click',()=>{const rows=[['Date','Libellé','Montant EUR','Catégorie'],...expenses.map(x=>[x.date,x.name,x.amount.toFixed(2),x.category])];const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(safeCsv).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='suivi-depenses-smallbiz.csv';a.click();URL.revokeObjectURL(url)});
+$('clearExpenses').addEventListener('click',()=>{if(confirm('Supprimer toutes les dépenses enregistrées sur cet appareil ?')){expenses=[];renderExpenses()}});
+$('makeReminder').addEventListener('click',()=>{const n=$('debtor').value.trim(),r=$('invoiceRef').value.trim(),raw=$('amountDue').value,d=$('dueDate').value,a=Number(raw);if(!n||!r||raw===''||!d||!Number.isFinite(a)||a<0){$('reminderOut').textContent='Renseignez tous les champs avec des valeurs valides.';return}const date=new Intl.DateTimeFormat('fr-FR').format(new Date(d+'T12:00:00'));$('reminderOut').textContent='Objet : Relance de paiement — facture '+r+'\n\nBonjour '+n+',\n\nSauf erreur de notre part, la facture '+r+' d’un montant de '+money(a)+', arrivée à échéance le '+date+', semble rester impayée. Pourriez-vous nous confirmer sa date de règlement ou nous signaler si le paiement a déjà été effectué ?\n\nMerci par avance.\nCordialement,\n[Votre nom]' });
+$('copyReminder').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('reminderOut').textContent)}catch(e){alert('Copie indisponible : sélectionnez le texte.')}});
+const CHECK='smallbiz_kit_checks_v1';let checked={};try{checked=JSON.parse(localStorage.getItem(CHECK)||'{}')}catch(e){checked={}}
+document.querySelectorAll('[data-check]').forEach(x=>{x.checked=!!checked[x.dataset.check];x.addEventListener('change',()=>{checked[x.dataset.check]=x.checked;localStorage.setItem(CHECK,JSON.stringify(checked))})});
+$('resetChecks').addEventListener('click',()=>{checked={};localStorage.removeItem(CHECK);document.querySelectorAll('[data-check]').forEach(x=>x.checked=false)});
+renderExpenses();
+</script>
+</body></html>
