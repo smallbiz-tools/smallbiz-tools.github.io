@@ -20,10 +20,11 @@ const tools = [
 
 const errors = [];
 const exists = (file) => fs.existsSync(path.join(root, file));
-for (const file of ["index.html", "sw.js", ...tools]) {
+const pages = ["index.html", "offres.html", "cv-signature-19.html", "guide-cv-efficace.html", "kit-gestion-entrepreneur.html", "404.html", ...tools];
+for (const file of [...pages, "sw.js", "robots.txt", "sitemap.xml"]) {
   if (!exists(file)) errors.push(`Fichier manquant : ${file}`);
 }
-for (const file of tools) {
+for (const file of pages) {
   if (!exists(file)) continue;
   const html = fs.readFileSync(path.join(root, file), "utf8");
   if (!/<html\b[^>]*lang=["']fr["']/i.test(html)) errors.push(`${file} : langue française absente`);
@@ -70,6 +71,20 @@ if (exists("index.html")) {
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const listed = tools.filter((file) => home.includes(`href="${file}"`)).length;
   if (listed !== 31) errors.push(`Catalogue : ${listed}/31 outils liés depuis index.html`);
+}
+if (exists("sitemap.xml")) {
+  const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) => match[1]);
+  for (const url of urls) {
+    let pathname;
+    try { pathname = new URL(url).pathname; } catch { errors.push(`sitemap.xml : URL invalide — ${url}`); continue; }
+    const relative = decodeURIComponent(pathname.replace(/^\\/smallbiz-tools-\\//, ""));
+    if (relative && !exists(relative)) errors.push(`sitemap.xml : page introuvable — ${url}`);
+  }
+}
+if (exists("robots.txt")) {
+  const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+  if (!/Sitemap:\\s*https:\\/\\/vicocherion-del\\.github\\.io\\/smallbiz-tools-\\/sitemap\\.xml/i.test(robots)) errors.push("robots.txt : référence sitemap absente ou incorrecte");
 }
 if (errors.length) {
   console.error("ÉCHEC — contrôles SmallBiz Tools");
