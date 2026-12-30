@@ -84,7 +84,7 @@ if (exists("sitemap.xml")) {
 }
 if (exists("robots.txt")) {
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
-  if (!/Sitemap:\\s*https:\\/\\/vicocherion-del\\.github\\.io\\/smallbiz-tools-\\/sitemap\\.xml/i.test(robots)) errors.push("robots.txt : référence sitemap absente ou incorrecte");
+  if (!/^Sitemap:\s*https:\/\/vicocherion-del\.github\.io\/smallbiz-tools-\/sitemap\.xml\s*$/im.test(robots)) errors.push("robots.txt : référence sitemap absente ou incorrecte");
 }
 if (errors.length) {
   console.error("ÉCHEC — contrôles SmallBiz Tools");
