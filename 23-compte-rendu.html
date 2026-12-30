@@ -10,5 +10,5 @@
 const $=id=>document.getElementById(id);function generate(){if(!$("meeting").value.trim()||!$("date").value){$("result").textContent="Erreur : renseignez le titre et la date.";return;}const fmt=new Date($("date").value+"T12:00:00").toLocaleDateString("fr-FR");$("result").textContent="COMPTE-RENDU — "+$("meeting").value.trim()+"\nDate : "+fmt+"\n\nPARTICIPANTS\n"+($("people").value.trim()||"Non renseignés")+"\n\nOBJECTIF / ORDRE DU JOUR\n"+($("agenda").value.trim()||"Non renseigné")+"\n\nDÉCISIONS\n"+($("decisions").value.trim()||"Aucune décision saisie")+"\n\nACTIONS\n"+($("actions").value.trim()||"Aucune action saisie")+"\n\nPOINTS EN ATTENTE / SUITE\n"+($("next").value.trim()||"Aucun point renseigné");}
 async function copyResult(){try{await navigator.clipboard.writeText($("result").textContent);alert("Compte-rendu copié.")}catch{$("result").textContent+="\n\nCopie automatique indisponible : sélectionnez le texte pour le copier."}}
 function resetForm(){document.querySelectorAll("input,textarea").forEach(x=>x.value="");$("result").textContent="Renseignez les champs puis cliquez sur « Générer ».";}
-$("date").value=new Date().toISOString().slice(0,10);
+function localDate(){const today=new Date();return new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10)}$("date").value=localDate();
 </script></body></html>
