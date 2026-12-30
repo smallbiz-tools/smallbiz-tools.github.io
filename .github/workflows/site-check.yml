@@ -4,6 +4,10 @@ on:
     branches: [main, finalisation-outils-cgv-dec-2026]
   pull_request:
     branches: [main]
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   site-check:
     runs-on: ubuntu-latest
