@@ -13,7 +13,7 @@ const out=x=>document.getElementById('result').textContent=x;
 function generate(){
  if(!v(0)||!v(1)){out("Erreur : renseignez la destination et la date de départ.");return;}
  const rawDate=v(1),date=new Date(rawDate+"T12:00:00");
- if(!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)||Number.isNaN(date.getTime())||date.toISOString().slice(0,10)!==rawDate){out("Erreur : la date de départ est invalide.");return;}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)||Number.isNaN(date.getTime())||date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0")!==rawDate){out("Erreur : la date de départ est invalide.");return;}
  out(`DÉPLACEMENT PROFESSIONNEL — ${v(0)}\nDépart : ${new Intl.DateTimeFormat("fr-FR").format(date)}\n\n☐ Vérifier les réservations de transport\n☐ Confirmer l’hébergement\n☐ Préparer pièce d’identité et documents requis\n☐ Enregistrer billets et confirmations\n☐ Préparer agenda et coordonnées\n☐ Charger téléphone et matériel\n☐ Prévoir les justificatifs de dépenses\n☐ Vérifier les conditions d’accès et formalités locales`);
 }
 async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
