@@ -74,11 +74,11 @@ if (exists("index.html")) {
 }
 if (exists("sitemap.xml")) {
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
-  const urls = [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) => match[1]);
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   for (const url of urls) {
     let pathname;
     try { pathname = new URL(url).pathname; } catch { errors.push(`sitemap.xml : URL invalide — ${url}`); continue; }
-    const relative = decodeURIComponent(pathname.replace(/^\\/smallbiz-tools-\\//, ""));
+    const relative = decodeURIComponent(pathname.replace(/^\/smallbiz-tools-\//, ""));
     if (relative && !exists(relative)) errors.push(`sitemap.xml : page introuvable — ${url}`);
   }
 }
