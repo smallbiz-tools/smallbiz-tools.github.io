@@ -1,0 +1,21 @@
+name: Vérification du site
+on:
+  push:
+    branches: [main, finalisation-outils-cgv-dec-2026]
+  pull_request:
+    branches: [main]
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier les 31 outils, scripts et liens internes
+        run: node scripts/check-site.mjs
