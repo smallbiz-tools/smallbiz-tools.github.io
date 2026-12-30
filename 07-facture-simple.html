@@ -1,25 +1,24 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Facture simple — SmallBiz Tools</title><meta name="description" content="Créer une facture simple imprimable. Outil gratuit, sans compte, utilisable hors ligne.">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#17232d;font:16px/1.5 system-ui,sans-serif}header{background:#102c31;color:white;padding:28px 20px}main{max-width:850px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid #dce4e8;border-radius:14px;padding:20px;margin-bottom:16px}h1{margin:0 0 6px;font-size:clamp(25px,5vw,38px)}p{color:#53636b}label{display:block;font-weight:700;margin:14px 0 5px}input{width:100%;padding:12px;border:1px solid #aebfc8;border-radius:8px;font:inherit}button{padding:12px 16px;border:0;border-radius:9px;background:#0f5f50;color:white;font-weight:750;margin:12px 8px 0 0;cursor:pointer}button.alt{background:#e8eff0;color:#17232d}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f8fafb;border:1px dashed #b9c9ce;padding:16px;border-radius:10px;min-height:110px}small{color:#65747b}
-</style></head><body><header><h1>Facture simple</h1><div>Créer une facture simple imprimable</div></header><nav aria-label="Navigation principale" style="max-width:850px;margin:12px auto;padding:0 16px"><a href="index.html">← Tous les outils</a></nav><main><section class="card"><p>Outil gratuit, sans compte. Les calculs et textes sont générés localement dans votre navigateur.</p><label>Émetteur<input id="f0" type="text" placeholder="Émetteur"></label>
-<label>Client<input id="f1" type="text" placeholder="Client"></label>
-<label>Numéro<input id="f2" type="text" placeholder="Numéro"></label>
-<label>Montant (€)<input id="f3" type="number" placeholder="Montant (€)"></label><button onclick="generate()">Générer</button><button class="alt" onclick="window.print()">Imprimer / PDF</button><button class="alt" onclick="copyResult()">Copier</button><button class="alt" onclick="resetForm()">Effacer</button></section><section class="card"><h2>Résultat</h2><pre id="result">Remplissez les champs puis cliquez sur Générer.</pre></section><small>SmallBiz Tools — résultat indicatif à vérifier avant utilisation professionnelle. Aucune donnée n'est envoyée à un serveur.</small></main>
+<title>Facture simple — SmallBiz Tools</title><meta name="description" content="Préparer un brouillon de facture détaillé avec calculs HT, TVA et TTC.">
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#17232d;font:16px/1.5 system-ui,sans-serif}header{background:#102c31;color:white;padding:28px 20px}main{max-width:850px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid #dce4e8;border-radius:14px;padding:20px;margin-bottom:16px}h1{margin:0;font-size:clamp(25px,5vw,38px)}label{display:block;font-weight:700;margin:12px 0 5px}input,textarea{width:100%;padding:11px;border:1px solid #aebfc8;border-radius:8px;font:inherit}textarea{min-height:70px}button{padding:12px 16px;border:0;border-radius:9px;background:#0f5f50;color:white;font-weight:750;margin:12px 8px 0 0;cursor:pointer}.alt{background:#e8eff0;color:#17232d}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafb;border:1px dashed #b9c9ce;padding:16px;border-radius:10px;min-height:110px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}small{color:#65747b}</style></head>
+<body><header><h1>Facture simple</h1><div>Préparer un brouillon de facture imprimable</div></header><nav style="max-width:850px;margin:12px auto;padding:0 16px"><a href="index.html">← Tous les outils</a></nav><main>
+<section class="card"><p>Les calculs restent dans votre navigateur. Ce modèle ne remplace pas un logiciel de facturation conforme.</p>
+<div class="grid"><label>Numéro de facture<input id="num" placeholder="FAC-2026-001"></label><label>Date d'émission<input id="date" type="date"></label><label>Date d'échéance<input id="due" type="date"></label></div>
+<div class="grid"><label>Émetteur et coordonnées<input id="issuer" placeholder="Nom, adresse, identifiants..."></label><label>Client et coordonnées<input id="client" placeholder="Nom et adresse du client"></label></div>
+<label>Description<input id="desc" placeholder="Produit ou prestation"></label>
+<div class="grid"><label>Quantité<input id="qty" type="number" min="0.01" step="any" value="1"></label><label>Prix unitaire HT (€)<input id="unit" type="number" min="0" step="0.01" placeholder="0,00"></label><label>TVA (%)<input id="vat" type="number" min="0" max="100" step="0.01" value="20"></label></div>
+<label>Modalités de paiement<textarea id="terms" placeholder="Moyen de paiement, délai, pénalités et indemnité si applicables..."></textarea></label>
+<button onclick="generate()">Calculer et générer</button><button class="alt" onclick="window.print()">Imprimer / PDF</button><button class="alt" onclick="copyResult()">Copier</button><button class="alt" onclick="resetForm()">Effacer</button></section>
+<section class="card"><h2>Résultat</h2><pre id="result">Renseignez les champs puis cliquez sur « Calculer et générer ».</pre></section>
+<small>SmallBiz Tools — brouillon indicatif uniquement. Vérifiez les mentions légales et fiscales obligatoires, les règles de numérotation, de TVA, d'échéance et les obligations de facturation électronique applicables avant toute émission. Aucune donnée n'est envoyée à un serveur.</small></main>
 <script>
-const v=i=>document.getElementById('f'+i).value.trim();
-const n=i=>{const x=Number(v(i));return Number.isFinite(x)?x:0};
-const money=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
-const out=x=>document.getElementById('result').textContent=x;
-function generate(){
- const issuer=v(0),client=v(1),number=v(2),rawAmount=v(3);
- if(!issuer||!client||!number||rawAmount===""){out("Erreur : renseignez l’émetteur, le client, le numéro et le montant.");return;}
- const amount=Number(rawAmount);
- if(!Number.isFinite(amount)||amount<0){out("Erreur : le montant doit être un nombre positif ou nul.");return;}
- const today=new Intl.DateTimeFormat("fr-FR").format(new Date());
- out(`FACTURE\nDate : ${today}\nÉmetteur : ${issuer}\nClient : ${client}\nN° : ${number}\nMontant saisi : ${money(amount)}\n\nATTENTION : modèle simplifié. Compléter et vérifier toutes les mentions légales et fiscales obligatoires (coordonnées, identifiants, échéance, TVA ou mention d’exonération, pénalités, etc.) avant émission. Ce document ne garantit pas à lui seul la conformité d’une facture.`);
-}
-async function copyResult(){const value=document.getElementById('result').textContent;try{await navigator.clipboard.writeText(value);out('Résultat copié.\n\n'+value)}catch(e){out('Copie indisponible sur ce navigateur. Sélectionnez le résultat pour le copier.\n\n'+value)}}
-function resetForm(){document.querySelectorAll('input').forEach(x=>x.value='');out('Remplissez les champs puis cliquez sur Générer.')}
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n);
+function generate(){const ids=["num","date","due","issuer","client","desc","qty","unit","vat"];if(ids.some(id=>!$(id).value.trim())){$("result").textContent="Erreur : complétez tous les champs obligatoires.";return;}
+const q=Number($("qty").value),u=Number($("unit").value),rate=Number($("vat").value);if(!Number.isFinite(q)||q<=0||!Number.isFinite(u)||u<0||!Number.isFinite(rate)||rate<0||rate>100){$("result").textContent="Erreur : quantité, prix ou taux de TVA invalide.";return;}
+const ht=q*u,tax=ht*rate/100,fmt=x=>new Date(x+"T12:00:00").toLocaleDateString("fr-FR");
+$("result").textContent="FACTURE "+$("num").value+"\nDate d'émission : "+fmt($("date").value)+"\nÉchéance : "+fmt($("due").value)+"\n\nÉMETTEUR\n"+$("issuer").value+"\n\nCLIENT\n"+$("client").value+"\n\nDÉSIGNATION\n"+$("desc").value+"\nQuantité : "+q+"\nPrix unitaire HT : "+money(u)+"\nTotal HT : "+money(ht)+"\nTVA ("+rate+" %) : "+money(tax)+"\nTOTAL TTC : "+money(ht+tax)+"\n\nPAIEMENT\n"+$("terms").value+"\n\nBROUILLON — ne pas émettre sans contrôle de toutes les mentions obligatoires et des règles applicables.";}
+async function copyResult(){try{await navigator.clipboard.writeText($("result").textContent);alert("Résultat copié.")}catch{$("result").textContent+="\n\nCopie automatique indisponible : sélectionnez le texte pour le copier."}}
+function resetForm(){document.querySelectorAll("input,textarea").forEach(x=>x.value="");$("qty").value="1";$("vat").value="20";$("result").textContent="Renseignez les champs puis cliquez sur « Calculer et générer ».";}
+$("date").value=new Date().toISOString().slice(0,10);
 </script></body></html>
