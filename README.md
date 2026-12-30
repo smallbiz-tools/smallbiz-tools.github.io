@@ -62,7 +62,7 @@ Les outils fonctionnent côté navigateur et ne nécessitent pas de compte. Le m
 
 Le site est publié avec GitHub Pages. Les fichiers HTML sont autonomes ; aucune installation ni dépendance serveur n’est requise.
 
-Après une première visite en ligne de la page d’accueil, un service worker met en cache les 30 pages pour permettre leur ouverture hors connexion sur les navigateurs compatibles. La mise à jour du cache se fait automatiquement lorsque le réseau est disponible.
+Après une première visite en ligne de la page d’accueil, le service worker met en cache les fichiers listés dans `sw.js` (31 outils et pages complémentaires) pour permettre leur ouverture hors connexion sur les navigateurs compatibles. La mise à jour du cache se fait automatiquement lorsque le réseau est disponible.
 
 
 ## Offres et tarifs
