@@ -31,9 +31,9 @@ for (const file of pages) {
   if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`${file} : titre absent`);
   if (!/<meta\b[^>]*name=["']viewport["']/i.test(html)) errors.push(`${file} : viewport mobile absent`);
   if (!/<h1\b/i.test(html)) errors.push(`${file} : titre principal H1 absent`);
-  const h1Count = (html.match(/<h1\\b/gi) || []).length;
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1) errors.push(`${file} : ${h1Count} titres H1 détectés (un seul attendu)`);
-  const ids = [...html.matchAll(/\\bid=[\\x22\\x27]([^\\x22\\x27]+)[\\x22\\x27]/gi)].map((match) => match[1]);
+  const ids = [...html.matchAll(/\bid=[\x22\x27]([^\x22\x27]+)[\x22\x27]/gi)].map((match) => match[1]);
   const seenIds = new Set();
   for (const id of ids) {
     if (seenIds.has(id)) errors.push(`${file} : identifiant HTML dupliqué — ${id}`);
