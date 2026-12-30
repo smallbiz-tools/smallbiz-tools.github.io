@@ -51,6 +51,21 @@ for (const file of tools) {
   }
 }
 
+if (exists("sw.js")) {
+  const worker = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  const precache = worker.match(/const APP_FILES = \[([\s\S]*?)\];/);
+  if (!precache) {
+    errors.push("sw.js : liste APP_FILES introuvable");
+  } else {
+    const entries = [...precache[1].matchAll(/["']([^"']+)["']/g)].map((match) => match[1]);
+    for (const entry of entries) {
+      if (/^(?:https?:|data:|\/\/)/i.test(entry)) continue;
+      const target = decodeURIComponent(entry.replace(/^\.\//, "").split(/[?#]/, 1)[0]);
+      if (target && !exists(target)) errors.push(`sw.js : ressource précachée introuvable — ${entry}`);
+    }
+  }
+}
+
 if (exists("index.html")) {
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const listed = tools.filter((file) => home.includes(`href="${file}"`)).length;
