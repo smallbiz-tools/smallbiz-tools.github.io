@@ -15,10 +15,10 @@
 <script>
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n);
 function generate(){const ids=["num","date","due","issuer","client","desc","qty","unit","vat"];if(ids.some(id=>!$(id).value.trim())){$("result").textContent="Erreur : complétez tous les champs obligatoires.";return;}
-const q=Number($("qty").value),u=Number($("unit").value),rate=Number($("vat").value);if(!Number.isFinite(q)||q<=0||!Number.isFinite(u)||u<0||!Number.isFinite(rate)||rate<0||rate>100){$("result").textContent="Erreur : quantité, prix ou taux de TVA invalide.";return;}
-const ht=q*u,tax=ht*rate/100,fmt=x=>new Date(x+"T12:00:00").toLocaleDateString("fr-FR");
+const q=Number($("qty").value),u=Number($("unit").value),rate=Number($("vat").value);if(!Number.isFinite(q)||q<=0||!Number.isFinite(u)||u<0||!Number.isFinite(rate)||rate<0||rate>100){$("result").textContent="Erreur : quantité, prix ou taux de TVA invalide.";return;}if($("due").value<$("date").value){$("result").textContent="Erreur : la date d’échéance ne peut pas précéder la date d’émission.";return;}
+const round=n=>Math.round((n+Number.EPSILON)*100)/100,ht=round(q*u),tax=round(ht*rate/100),fmt=x=>new Date(x+"T12:00:00").toLocaleDateString("fr-FR");
 $("result").textContent="FACTURE "+$("num").value+"\nDate d'émission : "+fmt($("date").value)+"\nÉchéance : "+fmt($("due").value)+"\n\nÉMETTEUR\n"+$("issuer").value+"\n\nCLIENT\n"+$("client").value+"\n\nDÉSIGNATION\n"+$("desc").value+"\nQuantité : "+q+"\nPrix unitaire HT : "+money(u)+"\nTotal HT : "+money(ht)+"\nTVA ("+rate+" %) : "+money(tax)+"\nTOTAL TTC : "+money(ht+tax)+"\n\nPAIEMENT\n"+$("terms").value+"\n\nBROUILLON — ne pas émettre sans contrôle de toutes les mentions obligatoires et des règles applicables.";}
 async function copyResult(){try{await navigator.clipboard.writeText($("result").textContent);alert("Résultat copié.")}catch{$("result").textContent+="\n\nCopie automatique indisponible : sélectionnez le texte pour le copier."}}
 function resetForm(){document.querySelectorAll("input,textarea").forEach(x=>x.value="");$("qty").value="1";$("vat").value="20";$("result").textContent="Renseignez les champs puis cliquez sur « Calculer et générer ».";}
-$("date").value=new Date().toISOString().slice(0,10);
+const today=new Date(),localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);$("date").value=localToday;
 </script></body></html>
