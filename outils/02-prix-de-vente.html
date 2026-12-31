@@ -57,7 +57,7 @@ function lignesDoc(v){const out=[];for(const l of String(v||'').split('\n')){if(
 window.TOOL={num:2,slug:"prix-de-vente",titre:"Calculateur de prix de vente",fields:[{"id": "cout", "label": "Coût d'achat / de production unitaire HT (€)", "type": "number"}, {"id": "frais", "label": "Autres frais par unité (€)", "type": "number"}, {"id": "marge", "label": "Marge cible sur prix de vente HT (%)", "type": "number"}, {"id": "tva", "label": "TVA (%)", "type": "number"}],example:{"cout": "40", "frais": "5", "marge": "40", "tva": "20"},compute:v=>{ const c=need(v.cout,'Coût'),f=need(v.frais,'Frais'),m=need(v.marge,'Marge'),t=need(v.tva,'TVA');
  if(m>=100)throw new Error('Marge cible : doit être inférieure à 100 %.');if(t>100)throw new Error('TVA : taux improbable (> 100 %).');
  const base=c+f,ht=base/(1-m/100),ttc=ht*(1+t/100),benef=ht-base;
- const lignes=[['Coût total unitaire',eur(base)],['Prix de vente HT',eur(ht)],['TVA ('+num(t,1)+' %)',eur(ttc-ht)],['Prix de vente TTC',eur(ttc)],['Bénéfice par unité',eur(benef)],['Coefficient multiplicateur HT',num(ht/base,2)+' ×']];
+ const lignes=[['Coût total unitaire',eur(base)],['Prix de vente HT',eur(ht)],['TVA ('+num(t,1)+' %)',eur(ttc-ht)],['Prix de vente TTC',eur(ttc)],['Bénéfice par unité',eur(benef)],['Coefficient multiplicateur HT',base>0?num(ht/base,2)+' ×':'— (coût nul)']];
  return{titre:'Prix de vente conseillé',lignes,note:'Marge de '+num(m,1)+' % sur le prix HT (taux de marque), pas un coefficient sur le coût.',texte:'PRIX DE VENTE\n'+lignes.map(l=>l[0]+' : '+l[1]).join('\n')} }} ;</script>
 <script>
 const TOOL=window.TOOL,KEY='smallbiz-lot-a-'+TOOL.slug;
