@@ -12,15 +12,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid #0fb5a866;border-color
 a:focus-visible,button:focus-visible{outline:3px solid #0fb5a8;outline-offset:2px}header a{color:#bfe9ff}
 textarea{min-height:84px}button{background:#ff7a00;color:#1f1300;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0;min-height:48px}
 button.sec{background:#e8eef7;color:#0b1e3a}button:active{transform:scale(.98)}
-#resultat{white-space:pre-wrap;background:#f4f8fc;border:1.5px dashed #7fb3c8;border-radius:12px;padding:14px;min-height:180px;line-height:1.5}
-.notice{font-size:.9em;color:#43536b}footer{color:#cfe0f2;text-align:center;padding:20px;font-size:.9em}
+#resultat{white-space:normal;background:#f4f8fc;border:1.5px dashed #7fb3c8;border-radius:12px;padding:14px;min-height:180px;line-height:1.5}
+.cv-nom{font-size:1.6em;font-weight:800;color:#0b1e3a;line-height:1.15}.cv-titre{font-size:1.1em;font-weight:700;color:#0e4d64;margin-top:2px}.cv-contact{color:#43536b;margin-top:2px}.cv-sec{margin-top:16px;font-weight:800;letter-spacing:.06em;color:#0e4d64;border-bottom:2px solid #7fb3c8;padding-bottom:3px}.cv-ligne{margin-top:5px}.notice{font-size:.9em;color:#43536b}footer{color:#cfe0f2;text-align:center;padding:20px;font-size:.9em}
 table{width:100%;border-collapse:collapse;font-size:.92em}td,th{border-bottom:1px solid #dde6f2;padding:7px;text-align:left}
 .chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f8;min-height:48px;cursor:pointer}.chk input{width:24px;height:24px;min-height:24px;flex:none}
 @media print{header,.noprint,footer{display:none}main{display:block}.card{box-shadow:none}}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#6d28d9"></head>
 <body data-slug="createur-cv-gratuit">
-<header><div class="n">SMALLBIZ TOOLS · OUTIL 18/31</div>
+<header><div class="n">SMALLBIZ TOOLS · GRATUIT</div>
 <h1>Créateur de CV gratuit</h1><p>Préparez un CV clair et imprimez-le en PDF via le navigateur. Outil gratuit. Sans compte, sans envoi : vos saisies restent dans ce navigateur.</p>
-<p style="margin-top:10px"><a href="../index.html">← Tous les outils du lot B (17 à 31)</a></p></header>
+<p style="margin-top:10px"><a href="../index.html">← Tous les outils gratuits</a></p></header>
 <main>
 <section class="card noprint"><h2>1. Remplissez</h2><label for="nom">Nom et prénom</label><input id="nom" type="text" data-ex="Camille Martin (exemple fictif)" placeholder="Écrivez ici…">
 <label for="titre">Titre du poste visé</label><input id="titre" type="text" data-ex="Assistante administrative" placeholder="Écrivez ici…">
@@ -39,8 +39,8 @@ Classement" placeholder="Écrivez ici…"></textarea>
 <button type="button" class="sec" onclick="telecharger()">Télécharger .txt</button>
 <button type="button" class="sec" onclick="window.print()">Imprimer / PDF</button></div>
 <p id="msg" class="notice" role="status"></p>
-<p class="notice">Aide pratique uniquement : elle ne remplace pas un conseil comptable, fiscal ou juridique. Relisez avant tout envoi ou publication.</p></section>
-</main><footer>SmallBiz Tools — brouillon local, rien n'est publié ni vendu depuis cette page.</footer>
+<p class="notice">Relisez chaque ligne avant envoi : ne gardez que ce qui est vrai et vérifiable. Cette mention n'apparaît pas dans le CV copié, téléchargé ou imprimé.</p></section>
+</main><footer>SmallBiz Tools — outil gratuit, vos saisies restent sur votre appareil.</footer>
 <script>const $=id=>document.getElementById(id);
 const v=id=>($(id)?$(id).value.trim():'');
 const num=id=>{const n=parseFloat(String(v(id)).replace(',','.'));return isNaN(n)?0:n;};
@@ -49,13 +49,26 @@ const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const KEY='smallbiz-'+document.body.dataset.slug;
 function sauver(){const d={};document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id)d[e.id]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 function restaurer(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEach(([k,val])=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!val;else e.value=val;}});}catch(e){}}
-function copier(){const t=$('resultat').innerText;const repli=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();msg(ok?'Copié ✓':'Copie impossible ici : sélectionnez le texte.');};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>msg('Copié ✓')).catch(repli);}else{repli();}}
-function telecharger(){const b=new Blob([$('resultat').innerText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.body.dataset.slug+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+let texteCV='';
+function copier(){const t=texteCV;const repli=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();msg(ok?'Copié ✓':'Copie impossible ici : sélectionnez le texte.');};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>msg('Copié ✓')).catch(repli);}else{repli();}}
+function telecharger(){const b=new Blob([texteCV],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.body.dataset.slug+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function msg(t){$('msg').textContent=t;}
 function exemple(){document.querySelectorAll('[data-ex]').forEach(e=>{e.value=e.dataset.ex;});generer();}
 function effacer(){try{localStorage.removeItem(KEY);}catch(e){}document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});generer();msg('Saisies effacées de cet appareil.');}
 document.addEventListener('input',()=>{sauver();generer();});
 
-function generer(){try{$('resultat').innerText=(()=>{return `${v('nom')||'[Nom]'}\n${v('titre')}\n${v('contact')}\n\nPROFIL\n${v('profil')}\n\nEXPÉRIENCES\n${lignes('exp').map(x=>'• '+x).join('\n')}\n\nCOMPÉTENCES\n${lignes('comp').map(x=>'• '+x).join('\n')}\n\nFORMATION\n${lignes('form').map(x=>'• '+x).join('\n')}\n\n— Relisez chaque ligne : ne gardez que ce qui est vrai et vérifiable.`;})();}catch(e){$('resultat').innerText='Vérifiez vos saisies.';}}
+function generer(){try{
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const secs=[['PROFIL',v('profil')?[v('profil')]:[]],['EXPÉRIENCES',lignes('exp')],['COMPÉTENCES',lignes('comp')],['FORMATION',lignes('form')]].filter(x=>x[1].length);
+const head=[v('nom'),v('titre'),v('contact')].filter(Boolean);
+if(!head.length&&!secs.length){texteCV='';$('resultat').innerHTML='<p class="notice">Votre CV apparaîtra ici dès que vous remplirez un champ, ou touchez « Voir un exemple fictif ».</p>';return;}
+texteCV=[...head,...secs.flatMap(x=>['',x[0],...x[1].map(y=>'• '+y)])].join('\n').trim();
+let h='';
+if(v('nom'))h+='<div class="cv-nom">'+esc(v('nom'))+'</div>';
+if(v('titre'))h+='<div class="cv-titre">'+esc(v('titre'))+'</div>';
+if(v('contact'))h+='<div class="cv-contact">'+esc(v('contact'))+'</div>';
+secs.forEach(x=>{h+='<div class="cv-sec">'+x[0]+'</div>'+x[1].map(y=>'<div class="cv-ligne">• '+esc(y)+'</div>').join('');});
+$('resultat').innerHTML=h;
+}catch(e){$('resultat').innerText='Vérifiez vos saisies.';}}
 restaurer();generer();
 </script></body></html>

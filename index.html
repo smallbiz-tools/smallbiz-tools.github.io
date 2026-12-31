@@ -159,7 +159,7 @@ html{scroll-behavior:smooth}
 <button class="calcbtn" id="d-btn" type="button">Voir mon devis →</button>
 <div class="actions"><button type="button" id="d-copy">📋 Copier le devis</button><button type="button" id="d-print">🖨️ Imprimer / PDF</button><button type="button" id="d-example">Essayer un exemple</button><button type="button" id="d-share">📤 Partager</button><button type="button" id="d-clear">🗑️ Tout effacer</button></div>
 <div class="result" id="d-result" aria-label="Aperçu du devis">Ton devis apparaîtra ici.</div>
-<nav class="next" aria-label="Étapes suivantes"><a href="outils/13-facture-simple.html">➡️ Transformer en facture (gratuit)</a><a href="outils/14-relance-impaye.html">📩 Préparer une relance (gratuit)</a><a href="#packs">🎁 Voir le mini-pack bonus 4,99 €</a></nav>
+<nav class="next" aria-label="Étapes suivantes"><a href="outils/13-facture-simple.html" id="d-to-facture">➡️ Transformer en facture (gratuit)</a><a href="outils/14-relance-impaye.html" id="d-to-relance">📩 Préparer une relance (gratuit)</a><a href="#packs">🎁 Voir le mini-pack bonus 4,99 €</a></nav>
 <p class="legal" style="font-size:.82rem;color:#57534e;margin-top:.6rem">Modèle simple à adapter : mentions légales, SIRET et conditions à ajouter avant envoi officiel.</p>
 </section>
 
@@ -326,5 +326,10 @@ $("d-example").addEventListener("click",()=>{["d-siret","d-remise","d-delai","d-
 calc();
 </script>
 <noscript><p style="text-align:center;padding:1rem">Active JavaScript pour utiliser le devis et les 31 outils.</p></noscript>
-<section style="max-width:760px;margin:24px auto;padding:0 18px;font-family:system-ui,sans-serif"><h2>Guides gratuits</h2><p><a href="guides/">31 guides, un par outil : exemple, étapes et erreurs à éviter.</a></p></section></body>
+<section style="max-width:760px;margin:24px auto;padding:0 18px;font-family:system-ui,sans-serif"><h2>Guides gratuits</h2><p><a href="guides/">31 guides, un par outil : exemple, étapes et erreurs à éviter.</a></p></section><script>
+(function(){function lignes(){var tva=parseFloat(document.getElementById("d-tva").value)||0;var conv=document.getElementById("d-mode").value==="ttc"?1/(1+tva/100):1;var out=[];[["","d-presta","d-qte","d-ht"],["2","d-presta2","d-qte2","d-ht2"],["3","d-presta3","d-qte3","d-ht3"]].forEach(function(r){var p=parseFloat(String(document.getElementById(r[3]).value).replace(",",".")),q=parseFloat(String(document.getElementById(r[2]).value).replace(",","."))||0;if(isFinite(p)&&p>0&&q>0)out.push((document.getElementById(r[1]).value.trim()||"Prestation")+" ; "+q+" ; "+(Math.round(p*conv*100)/100))});return{texte:out.join("\n"),tva:tva,ht:out.reduce(function(a,l){var x=l.split(" ; ");return a+parseFloat(x[1])*parseFloat(x[2])},0)}}
+var f=document.getElementById("d-to-facture");if(f)f.addEventListener("click",function(){try{var l=lignes();localStorage.setItem("sb-transfert-facture",JSON.stringify({entreprise:document.getElementById("d-nom").value.trim(),siret:document.getElementById("d-siret").value.trim(),client:document.getElementById("d-client").value.trim(),lignes:l.texte,tva:String(l.tva)}))}catch(_){}});
+var r=document.getElementById("d-to-relance");if(r)r.addEventListener("click",function(){try{var l=lignes();localStorage.setItem("sb-transfert-relance",JSON.stringify({emetteur:document.getElementById("d-nom").value.trim(),client:document.getElementById("d-client").value.trim(),montant:String(Math.round(l.ht*(1+l.tva/100)*100)/100)}))}catch(_){}});})();
+</script>
+</body>
 </html>

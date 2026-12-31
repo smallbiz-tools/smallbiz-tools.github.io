@@ -18,7 +18,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #0fb5a8;outline-offset:2p
 button{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:48px;background:#1450a0;color:#fff}
 button.alt{background:#e8eef7;color:#1450a0}button.warn{background:#fff1e6;color:#8a4500}
 table{width:100%;border-collapse:collapse}td{padding:9px 6px;border-bottom:1px solid #e3e9f2;vertical-align:top;white-space:pre-wrap;word-break:break-word}
-td:last-child{text-align:right;font-weight:700;white-space:pre-wrap}td:first-child{color:#3d4c66}
+td:last-child{text-align:right;font-weight:700;white-space:pre-wrap}td:first-child{color:#3d4c66;width:118px;min-width:104px}
 .note{background:#fff8ec;border:1px solid #ffd9a8;border-radius:10px;padding:12px;margin-top:14px}
 .err{background:#ffecec;border:1px solid #ffb3b3;border-radius:10px;padding:12px;margin-top:14px;color:#8c1d1d;font-weight:600}
 footer{color:#c9d6ec;text-align:center;padding:22px 16px 34px;font-size:14px}
@@ -27,10 +27,10 @@ footer{color:#c9d6ec;text-align:center;padding:22px 16px 34px;font-size:14px}
 .tool .ic{font-size:28px}.tool h2{margin:8px 0 4px;font-size:19px}.tool p{margin:0;color:#3d4c66}
 .tool .num{color:#b35a00;font-weight:800}
 @media print{header,.formcard,.btns,footer,.no-print{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;border:0}.grid{display:block}}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#6d28d9"></head><body>
+/*relance-msg*/#result td:last-child{text-align:left;font-weight:400;white-space:pre-wrap}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#6d28d9"></head><body>
 <header><div class="wrap"><span class="badge">SmallBiz Tools · outil 14/31</span>
 <h1>✉ Relance impayé</h1><p>Rédiger une relance de paiement en trois niveaux. Outil gratuit. Sans compte, sans envoi de données : vos saisies restent dans ce navigateur.</p>
-<p style="margin-top:10px"><a href="../index.html">← Tous les outils du lot A (1 à 16)</a></p></div></header>
+<p style="margin-top:10px"><a href="../index.html">← Tous les outils gratuits</a></p></div></header>
 <main><div class="grid">
 <section class="card formcard"><h2>Vos informations</h2><form id="form" autocomplete="off">
 <label for="f-emetteur">Votre nom / entreprise</label><input id="f-emetteur" type="text"><label for="f-client">Nom du client</label><input id="f-client" type="text"><label for="f-facture">Numéro de facture</label><input id="f-facture" type="text"><label for="f-montant">Montant dû (€)</label><input id="f-montant" type="number" step="any" inputmode="decimal"><label for="f-echeance">Date d&#x27;échéance</label><input id="f-echeance" type="date"><label for="f-niveau">Niveau de relance</label><select id="f-niveau"><option value="1">1re relance, amicale</option><option value="2">2e relance, ferme</option><option value="3">Dernière relance, professionnelle</option></select><label for="f-paiement">Lien ou coordonnées de paiement (optionnel)</label><input id="f-paiement" type="text">
@@ -54,7 +54,7 @@ function pos(v,label){const x=need(v,label);if(x<=0)throw new Error(label+' : do
 function txt(v,label){const s=String(v??'').trim();if(!s)throw new Error(label+' : champ obligatoire.');return s}
 function lignesDoc(v){const out=[];for(const l of String(v||'').split('\n')){if(!l.trim())continue;const p=l.split(';').map(s=>s.trim());if(p.length<3)throw new Error('Ligne « '+l.trim()+' » : format attendu « prestation ; quantité ; prix HT ».');const q=pos(p[1],'Quantité ('+p[0]+')'),u=need(p[2],'Prix ('+p[0]+')');out.push({nom:p[0],q,u,total:q*u})}if(!out.length)throw new Error('Ajoutez au moins une ligne de prestation.');return out}
 
-window.TOOL={num:14,slug:"relance-impaye",titre:"Relance impayé",fields:[{"id": "emetteur", "label": "Votre nom / entreprise", "type": "text"}, {"id": "client", "label": "Nom du client", "type": "text"}, {"id": "facture", "label": "Numéro de facture", "type": "text"}, {"id": "montant", "label": "Montant dû (€)", "type": "number"}, {"id": "echeance", "label": "Date d'échéance", "type": "date"}, {"id": "niveau", "label": "Niveau de relance", "type": "select"}, {"id": "paiement", "label": "Lien ou coordonnées de paiement (optionnel)", "type": "text"}],example:{"emetteur": "Atelier Exemple", "client": "Mme Martin", "facture": "FAC-2027-001", "montant": "432", "echeance": "", "niveau": "1", "paiement": ""},compute:v=>{ const cli=txt(v.client,'Client'),fac=txt(v.facture,'Numéro de facture'),m=pos(v.montant,'Montant');
+window.TOOL={num:14,slug:"relance-impaye",titre:"Relance impayé",fields:[{"id": "emetteur", "label": "Votre nom / entreprise", "type": "text"}, {"id": "client", "label": "Nom du client", "type": "text"}, {"id": "facture", "label": "Numéro de facture", "type": "text"}, {"id": "montant", "label": "Montant dû (€)", "type": "number"}, {"id": "echeance", "label": "Date d'échéance", "type": "date"}, {"id": "niveau", "label": "Niveau de relance", "type": "select"}, {"id": "paiement", "label": "Lien ou coordonnées de paiement (optionnel)", "type": "text"}],example:{"emetteur": "Atelier Exemple", "client": "Mme Martin", "facture": "FAC-001", "montant": "432", "echeance": "", "niveau": "1", "paiement": ""},compute:v=>{ const cli=txt(v.client,'Client'),fac=txt(v.facture,'Numéro de facture'),m=pos(v.montant,'Montant');
  const em=String(v.emetteur||'').trim();
  let retard='';if(v.echeance){const j=Math.floor((new Date().setHours(0,0,0,0)-new Date(v.echeance+'T00:00:00'))/86400000);if(j>0)retard=' (échéance dépassée de '+j+' jour'+(j>1?'s':'')+')'}
  const ech=v.echeance?' échue le '+dfr(v.echeance)+retard:'';
@@ -84,6 +84,6 @@ document.getElementById('btn-print').onclick=()=>window.print();
 (function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
  const today=new Date(),iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
  const base={...TOOL.example};for(const f of TOOL.fields)if(f.type==='date'&&!base[f.id])base[f.id]=iso;
- setValues(saved&&Object.keys(saved).length?saved:base)})();
+ let tr=null;try{tr=JSON.parse(localStorage.getItem('sb-transfert-relance')||'null');localStorage.removeItem('sb-transfert-relance')}catch(_){}setValues(tr&&Object.keys(tr).length?{...base,...Object.fromEntries(Object.entries(tr).filter(([k,v])=>v))}:(saved&&Object.keys(saved).length?saved:base))})();
 </script>
 </body></html>
