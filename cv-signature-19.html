@@ -44,11 +44,11 @@
   <p>Un CV clair, propre et adapté au poste que vous visez, accompagné d'une lettre de motivation personnalisée. Pas de modèle copié-collé : vos expériences sont mises en valeur avec des mots simples et professionnels.</p>
   <button class="partager" type="button" id="shareButton">Partager cette offre</button>
 
-  <div class="points"><div class="point"><strong>Prix envisagé</strong>19 € · Offre non ouverte</div><div class="point"><strong>Deux documents</strong>CV + lettre de motivation</div><div class="point"><strong>Adapté au poste visé</strong>Vos informations servent à personnaliser la candidature</div></div>
+  <div class="points"><div class="point"><strong>Prix</strong>19 € TTC · Vente fermée</div><div class="point"><strong>Deux documents</strong>CV + lettre de motivation</div><div class="point"><strong>Adapté au poste visé</strong>Vos informations servent à personnaliser la candidature</div></div>
 
   <div class="carte">
-    <div class="prix">19 €</div>
-    <p class="petit">Prix envisagé, non disponible à l’achat.</p>
+    <div class="prix">19 € TTC</div>
+    <p class="petit">Vente fermée — non disponible à l’achat.</p>
     <h2>Ce que contient le pack</h2>
     <ul>
       <li>Un CV professionnel, structuré et lisible</li>
@@ -56,8 +56,8 @@
       <li>Une mise en page propre, prête à envoyer aux employeurs</li>
     </ul>
     <h2>État de l’offre</h2>
-    <p>Le prix de 19 € est une hypothèse de lancement, pas une offre actuellement ouverte. Les commandes sont suspendues pendant la vérification de l’identité du vendeur, des informations précontractuelles, des délais de livraison, du support et du traitement des réclamations.</p>
-    <div class="notice-commande" role="status"><strong>Commandes temporairement suspendues.</strong><br>Cette offre est en cours de vérification avant réouverture : identité du vendeur, informations légales, conditions de vente, modalités de livraison et procédure de réclamation. Aucun paiement n’est demandé depuis cette page pour le moment.</div>
+    <p>Le prix est de 19 € TTC. La vente est fermée : ce n’est pas une offre actuellement ouverte. Les commandes sont suspendues pendant la vérification de l’identité du vendeur, des informations précontractuelles, des délais de livraison, du support et du traitement des réclamations.</p>
+    <div class="notice-commande" role="status"><strong>Vente fermée — commandes temporairement suspendues.</strong><br>Cette offre est en cours de vérification avant réouverture : identité du vendeur, informations légales, conditions de vente, modalités de livraison et procédure de réclamation. Aucun paiement n’est demandé depuis cette page pour le moment.</div>
     <p class="petit">Le parcours de commande et de livraison est en cours de vérification. Aucune commande n’est ouverte actuellement.</p>
   </div>
 
@@ -68,7 +68,7 @@
 
 <script>
 document.getElementById("shareButton")?.addEventListener("click", async () => {
-  const data = {title: document.title, text: "CV professionnel + lettre de motivation personnalisée — 19 €", url: location.href};
+  const data = {title: document.title, text: "CV professionnel + lettre de motivation personnalisée — 19 € TTC", url: location.href};
   try {
     if (navigator.share) await navigator.share(data);
     else if (navigator.clipboard) { await navigator.clipboard.writeText(location.href); alert("Lien de l’offre copié."); }
