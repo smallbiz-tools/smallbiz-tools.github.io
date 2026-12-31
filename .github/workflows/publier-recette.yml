@@ -1,5 +1,6 @@
 name: Publier arbre recette
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'arbre-recette-31-pret-2026-12-31.zip'
@@ -26,9 +27,9 @@ jobs:
           echo "Source: $SRC"
           test -n "$SRC"
           test -f "$SRC/index.html"
-          test -f "$SRC/02-prix-de-vente.html"
-          test -f "$SRC/14-reponse-avis.html"
-          test -f "$SRC/26-calculateur-cout-pub.html"
+          test -f "$SRC/outils/02-prix-de-vente.html"
+          test -f "$SRC/outils/14-relance-impaye.html"
+          test -f "$SRC/outils/26-checklist-lancement.html"
           find "$SRC" -name 'cv-signature-19.html' -delete
           find "$SRC" -name '.DS_Store' -delete
           find "$SRC" -maxdepth 1 -name '*.zip' -delete
