@@ -1,0 +1,52 @@
+name: Corriger page CV
+on:
+  push:
+    paths:
+      - '.github/workflows/corriger-cv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corriger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corriger cv-signature-19.html
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path('cv-signature-19.html')
+          s = p.read_text(encoding='utf-8')
+          orig = s
+          reps = [
+            ("Prix envisagé, non disponible à l’achat.", "Vente fermée — non disponible à l’achat."),
+            ("Prix envisagé, non disponible à l'achat.", "Vente fermée — non disponible à l’achat."),
+            ("Le prix de 19 € est une hypothèse de lancement, pas une offre actuellement ouverte.", "Le prix est de 19 € TTC. La vente est fermée : ce n’est pas une offre actuellement ouverte."),
+            ("19 € · Offre non ouverte", "19 € TTC · Vente fermée"),
+            ("Prix envisagé", "Prix"),
+            ("prix envisagé", "prix"),
+            ("Commandes temporairement suspendues.", "Vente fermée — commandes temporairement suspendues."),
+          ]
+          for a,b in reps:
+              s = s.replace(a,b)
+          s = re.sub(r"19\s*€(?!\s*TTC)", "19 € TTC", s)
+          assert "19 € TTC" in s, "TTC absent"
+          assert "Vente fermée" in s, "vente fermee absente"
+          assert "hypothèse" not in s, "hypothese restante"
+          assert "envisagé" not in s, "envisage restant"
+          assert not re.search(r"19\s*€(?!\s*TTC)", s), "19 sans TTC restant"
+          assert s != orig, "aucun changement"
+          p.write_text(s, encoding='utf-8')
+          print("OK correction CV")
+          PY
+          grep -n "19 €" cv-signature-19.html || true
+          grep -n "Vente fermée" cv-signature-19.html || true
+          rm -f .github/workflows/corriger-cv.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "CV: 19 € TTC, vente fermée"
+          git push
