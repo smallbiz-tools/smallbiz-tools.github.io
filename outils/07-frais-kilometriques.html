@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frais kilométriques — SmallBiz Tools (local)</title>
-<meta name="description" content="Estimer les frais d&#x27;un trajet. Outil gratuit, sans compte, données sur votre appareil.">
+<title>Frais kilométriques gratuit — SmallBiz Tools</title>
+<meta name="description" content="Estimer les frais d&#x27;un trajet. Outil gratuit, sans compte, données sur votre appareil."><link rel="canonical" href="https://smallbiz-tools.github.io/outils/07-frais-kilometriques.html"><meta property="og:url" content="https://smallbiz-tools.github.io/outils/07-frais-kilometriques.html"><meta property="og:type" content="website"><meta property="og:site_name" content="SmallBiz Tools"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Frais kilométriques gratuit — SmallBiz Tools"><meta property="og:description" content="Estimer les frais d&#x27;un trajet. Outil gratuit, sans compte, données sur votre appareil."><meta name="twitter:card" content="summary"><meta name="robots" content="index,follow">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0f2040;color:#16233c}
 header{background:linear-gradient(135deg,#0f2040,#1450a0 60%,#0fb5a8);color:#fff;padding:28px 18px 22px}
@@ -27,7 +27,7 @@ footer{color:#c9d6ec;text-align:center;padding:22px 16px 34px;font-size:14px}
 .tool .ic{font-size:28px}.tool h2{margin:8px 0 4px;font-size:19px}.tool p{margin:0;color:#3d4c66}
 .tool .num{color:#b35a00;font-weight:800}
 @media print{header,.formcard,.btns,footer,.no-print{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;border:0}.grid{display:block}}
-</style></head><body>
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#6d28d9"></head><body>
 <header><div class="wrap"><span class="badge">SmallBiz Tools · outil 7/31</span>
 <h1>km Frais kilométriques</h1><p>Estimer les frais d&#x27;un trajet. Outil gratuit. Sans compte, sans envoi de données : vos saisies restent dans ce navigateur.</p>
 <p style="margin-top:10px"><a href="../index.html">← Tous les outils du lot A (1 à 16)</a></p></div></header>
@@ -42,7 +42,7 @@ footer{color:#c9d6ec;text-align:center;padding:22px 16px 34px;font-size:14px}
 <button type="button" id="btn-download" class="alt">Télécharger (.txt)</button>
 <button type="button" id="btn-print" class="alt">Imprimer / PDF</button></div></section>
 </div></main>
-<footer>SmallBiz Tools — version locale, rien n'est envoyé à un serveur. Vérifiez les règles légales et fiscales applicables à votre situation.</footer>
+<footer>SmallBiz Tools — calcul sur votre appareil, rien n'est envoyé à un serveur. Vérifiez les règles légales et fiscales applicables à votre situation.</footer>
 <script id="tool-logic">
 const n=x=>{const v=parseFloat(String(x??'').replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:NaN};
 const eur=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(v);
@@ -68,11 +68,11 @@ function render(){try{const r=TOOL.compute(values());errBox.hidden=true;lastText
 }catch(e){lastText='';out.innerHTML='<h2>Résultat</h2><p>Corrigez le champ signalé pour voir le résultat.</p>';errBox.hidden=false;errBox.textContent=e.message}
  try{localStorage.setItem(KEY,JSON.stringify(values()))}catch(_){}}
 function setValues(v){for(const f of TOOL.fields){const el=document.getElementById('f-'+f.id);if(el&&v[f.id]!==undefined)el.value=v[f.id]}render()}
-form.addEventListener('input',render);
+form.addEventListener('input',render);form.addEventListener('submit',e=>e.preventDefault());
 document.getElementById('btn-example').onclick=()=>setValues(TOOL.example);
 document.getElementById('btn-clear').onclick=()=>{if(!confirm('Effacer toutes les saisies de cet outil ?'))return;const v={};for(const f of TOOL.fields)v[f.id]='';try{localStorage.removeItem(KEY)}catch(_){}setValues(v)};
 document.getElementById('btn-copy').onclick=async e=>{if(!lastText)return;try{await navigator.clipboard.writeText(lastText);e.target.textContent='Copié ✓'}catch(_){const ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();e.target.textContent='Copié ✓'}setTimeout(()=>e.target.textContent='Copier le résultat',1800)};
-document.getElementById('btn-download').onclick=()=>{if(!lastText)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastText],{type:'text/plain;charset=utf-8'}));a.download=TOOL.slug+'.txt';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('btn-download').onclick=()=>{if(!lastText)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastText],{type:'text/plain;charset=utf-8'}));a.download=TOOL.slug+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 document.getElementById('btn-print').onclick=()=>window.print();
 (function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
  const today=new Date(),iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');

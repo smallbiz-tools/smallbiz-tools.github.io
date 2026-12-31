@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bio professionnelle — SmallBiz Tools (version locale)</title>
-<meta name="description" content="Une bio courte et claire pour vos profils, en 3 tons. Outil gratuit, sans compte, données sur votre appareil."><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1e3a;color:#10233f}
+<title>Bio professionnelle gratuit — SmallBiz Tools</title>
+<meta name="description" content="Une bio courte et claire pour vos profils, en 3 tons. Outil gratuit, sans compte, données sur votre appareil."><link rel="canonical" href="https://smallbiz-tools.github.io/outils/19-bio-professionnelle.html"><meta property="og:url" content="https://smallbiz-tools.github.io/outils/19-bio-professionnelle.html"><meta property="og:type" content="website"><meta property="og:site_name" content="SmallBiz Tools"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Bio professionnelle gratuit — SmallBiz Tools"><meta property="og:description" content="Une bio courte et claire pour vos profils, en 3 tons. Outil gratuit, sans compte, données sur votre appareil."><meta name="twitter:card" content="summary"><meta name="robots" content="index,follow"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1e3a;color:#10233f}
 header{background:linear-gradient(135deg,#0b1e3a,#0e4d64);color:#fff;padding:28px 18px}header .n{color:#ffb703;font-weight:700;letter-spacing:.08em}
 h1{margin:.2em 0;font-size:clamp(26px,5vw,40px)}header p{opacity:.92;max-width:720px}
 main{max-width:980px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -16,9 +16,9 @@ button.sec{background:#e8eef7;color:#0b1e3a}button:active{transform:scale(.98)}
 .notice{font-size:.9em;color:#43536b}footer{color:#cfe0f2;text-align:center;padding:20px;font-size:.9em}
 table{width:100%;border-collapse:collapse;font-size:.92em}td,th{border-bottom:1px solid #dde6f2;padding:7px;text-align:left}
 .chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f8;min-height:48px;cursor:pointer}.chk input{width:24px;height:24px;min-height:24px;flex:none}
-@media print{header,.noprint,footer{display:none}main{display:block}.card{box-shadow:none}}</style></head>
+@media print{header,.noprint,footer{display:none}main{display:block}.card{box-shadow:none}}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#6d28d9"></head>
 <body data-slug="bio-professionnelle">
-<header><div class="n">SMALLBIZ TOOLS · OUTIL 19/31 · VERSION LOCALE NON PUBLIÉE</div>
+<header><div class="n">SMALLBIZ TOOLS · OUTIL 19/31</div>
 <h1>Bio professionnelle</h1><p>Une bio courte et claire pour vos profils, en 3 tons. Outil gratuit. Sans compte, sans envoi : vos saisies restent dans ce navigateur.</p>
 <p style="margin-top:10px"><a href="../index.html">← Tous les outils du lot B (17 à 31)</a></p></header>
 <main>
@@ -28,13 +28,13 @@ table{width:100%;border-collapse:collapse;font-size:.92em}td,th{border-bottom:1p
 <label for="force">Votre force principale</label><input id="force" type="text" data-ex="dépannage rapide et devis clair" placeholder="Écrivez ici…">
 <label for="preuve">Preuve ou expérience</label><input id="preuve" type="text" data-ex="10 ans d&#x27;expérience" placeholder="Écrivez ici…">
 <label for="cta">Action souhaitée</label><input id="cta" type="text" data-ex="Demandez votre devis gratuit" placeholder="Écrivez ici…">
-<div><button onclick="exemple()">Voir un exemple fictif</button>
-<button class="sec" onclick="effacer()">Effacer mes saisies</button></div>
+<div><button type="button" onclick="exemple()">Voir un exemple fictif</button>
+<button type="button" class="sec" onclick="effacer()">Effacer mes saisies</button></div>
 <p class="notice">Les exemples sont fictifs : remplacez-les par vos vraies informations, et ne gardez que ce qui est vrai.</p></section>
 <section class="card"><h2>2. Résultat</h2><div id="resultat" aria-live="polite"></div>
-<div class="noprint"><button onclick="copier()">Copier</button>
-<button class="sec" onclick="telecharger()">Télécharger .txt</button>
-<button class="sec" onclick="window.print()">Imprimer / PDF</button></div>
+<div class="noprint"><button type="button" onclick="copier()">Copier</button>
+<button type="button" class="sec" onclick="telecharger()">Télécharger .txt</button>
+<button type="button" class="sec" onclick="window.print()">Imprimer / PDF</button></div>
 <p id="msg" class="notice" role="status"></p>
 <p class="notice">Aide pratique uniquement : elle ne remplace pas un conseil comptable, fiscal ou juridique. Relisez avant tout envoi ou publication.</p></section>
 </main><footer>SmallBiz Tools — brouillon local, rien n'est publié ni vendu depuis cette page.</footer>
@@ -46,8 +46,8 @@ const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const KEY='smallbiz-'+document.body.dataset.slug;
 function sauver(){const d={};document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id)d[e.id]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 function restaurer(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEach(([k,val])=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!val;else e.value=val;}});}catch(e){}}
-function copier(){const t=$('resultat').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>msg('Copié ✓')).catch(()=>msg('Copie impossible ici : sélectionnez le texte.'));}
-function telecharger(){const b=new Blob([$('resultat').innerText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.body.dataset.slug+'.txt';a.click();URL.revokeObjectURL(a.href);}
+function copier(){const t=$('resultat').innerText;const repli=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();msg(ok?'Copié ✓':'Copie impossible ici : sélectionnez le texte.');};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>msg('Copié ✓')).catch(repli);}else{repli();}}
+function telecharger(){const b=new Blob([$('resultat').innerText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.body.dataset.slug+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function msg(t){$('msg').textContent=t;}
 function exemple(){document.querySelectorAll('[data-ex]').forEach(e=>{e.value=e.dataset.ex;});generer();}
 function effacer(){try{localStorage.removeItem(KEY);}catch(e){}document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});generer();msg('Saisies effacées de cet appareil.');}
