@@ -1,0 +1,50 @@
+name: Publier arbre complet
+on:
+  push:
+    paths:
+      - 'arbre-corrige-complet-publication-2026-12-31.zip'
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire arbre complet sans ecraser cv-signature-19
+        run: |
+          set -e
+          test -f cv-signature-19.html
+          cp cv-signature-19.html /tmp/cv-signature-19.html.bak
+          mkdir -p /tmp/tree
+          unzip -o arbre-corrige-complet-publication-2026-12-31.zip -d /tmp/tree
+          find /tmp/tree -type f | sort
+          if [ -f /tmp/tree/arbre-corrige/index.html ]; then
+            SRC=/tmp/tree/arbre-corrige
+          elif [ -f /tmp/tree/index.html ]; then
+            SRC=/tmp/tree
+          else
+            SRC=$(find /tmp/tree -mindepth 2 -maxdepth 2 -name index.html -printf '%h\n' | head -n 1)
+          fi
+          echo "Source: $SRC"
+          test -n "$SRC"
+          test -f "$SRC/index.html"
+          find "$SRC" -name 'cv-signature-19.html' -delete
+          find "$SRC" -name '.DS_Store' -delete
+          find "$SRC" -maxdepth 1 -name '*.zip' -delete
+          rm -rf "$SRC/__MACOSX" "$SRC/.github" "$SRC/arbre-corrige"
+          rm -f "$SRC/00-CORRECTIONS-NAVIGATEUR.md" "$SRC/corriger.py" "$SRC/test_corrections.py"
+          cp -a "$SRC"/. ./
+          cp /tmp/cv-signature-19.html.bak cv-signature-19.html
+          rm -rf arbre-corrige
+          rm -f arbre-corrige-complet-publication-2026-12-31.zip .github/workflows/publier-complet.yml 00-CORRECTIONS-NAVIGATEUR.md corriger.py test_corrections.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --name-only | grep -qx 'cv-signature-19.html'; then
+            echo "Fichier protege dans le commit, abandon"
+            exit 1
+          fi
+          git commit -m "Publier arbre corrige complet 2026-12-31"
+          git push
