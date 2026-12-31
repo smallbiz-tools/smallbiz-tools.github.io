@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini CRM local — SmallBiz Tools (version locale)</title>
+<meta name="description" content="Gardez vos prospects dans votre navigateur. Outil gratuit, sans compte, données sur votre appareil."><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1e3a;color:#10233f}
+header{background:linear-gradient(135deg,#0b1e3a,#0e4d64);color:#fff;padding:28px 18px}header .n{color:#ffb703;font-weight:700;letter-spacing:.08em}
+h1{margin:.2em 0;font-size:clamp(26px,5vw,40px)}header p{opacity:.92;max-width:720px}
+main{max-width:980px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+label{display:block;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;padding:11px;border:1.5px solid #b9c6d8;border-radius:10px;font:inherit;font-size:16px;min-height:48px}
+input:focus,textarea:focus,select:focus{outline:3px solid #0fb5a866;border-color:#0e4d64}
+a:focus-visible,button:focus-visible{outline:3px solid #0fb5a8;outline-offset:2px}header a{color:#bfe9ff}
+textarea{min-height:84px}button{background:#ff7a00;color:#1f1300;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0;min-height:48px}
+button.sec{background:#e8eef7;color:#0b1e3a}button:active{transform:scale(.98)}
+#resultat{white-space:pre-wrap;background:#f4f8fc;border:1.5px dashed #7fb3c8;border-radius:12px;padding:14px;min-height:180px;line-height:1.5}
+.notice{font-size:.9em;color:#43536b}footer{color:#cfe0f2;text-align:center;padding:20px;font-size:.9em}
+table{width:100%;border-collapse:collapse;font-size:.92em}td,th{border-bottom:1px solid #dde6f2;padding:7px;text-align:left}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f8;min-height:48px;cursor:pointer}.chk input{width:24px;height:24px;min-height:24px;flex:none}
+@media print{header,.noprint,footer{display:none}main{display:block}.card{box-shadow:none}}</style></head>
+<body data-slug="mini-crm-local">
+<header><div class="n">SMALLBIZ TOOLS · OUTIL 17/31 · VERSION LOCALE NON PUBLIÉE</div>
+<h1>Mini CRM local</h1><p>Gardez vos prospects dans votre navigateur. Outil gratuit. Sans compte, sans envoi : vos saisies restent dans ce navigateur.</p>
+<p style="margin-top:10px"><a href="../index.html">← Tous les outils du lot B (17 à 31)</a></p></header>
+<main>
+<section class="card noprint"><h2>1. Remplissez</h2><label for="nom">Nom du prospect</label><input id="nom" type="text" data-ex="Atelier Dupont (exemple fictif)" placeholder="Écrivez ici…">
+<label for="contact">Contact (e-mail ou tél.)</label><input id="contact" type="text" data-ex="contact@exemple.fr" placeholder="Écrivez ici…">
+<label for="statut">Statut</label><select id="statut"><option>À contacter</option><option>Contacté</option><option>Devis envoyé</option><option>Client</option><option>Perdu</option></select>
+<label for="montant">Montant estimé (€)</label><input id="montant" type="number" data-ex="450" placeholder="Écrivez ici…">
+<label for="relance">Date de relance</label><input id="relance" type="date" placeholder="Écrivez ici…">
+<label for="note">Note</label><textarea id="note" data-ex="Intéressé par un devis" placeholder="Écrivez ici…"></textarea>
+<div><button onclick="exemple()">Voir un exemple fictif</button>
+<button class="sec" onclick="effacer()">Effacer mes saisies</button></div>
+<p class="notice">Les exemples sont fictifs : remplacez-les par vos vraies informations, et ne gardez que ce qui est vrai.</p></section>
+<section class="card"><h2>2. Résultat</h2><div id="resultat" aria-live="polite"></div><div class="noprint"><button onclick="ajouter()">➕ Ajouter ce prospect</button>
+        <button class="sec" onclick="exporterCSV()">Exporter CSV</button></div>
+        <div id="liste" style="margin-top:12px"></div>
+<div class="noprint"><button onclick="copier()">Copier</button>
+<button class="sec" onclick="telecharger()">Télécharger .txt</button>
+<button class="sec" onclick="window.print()">Imprimer / PDF</button></div>
+<p id="msg" class="notice" role="status"></p>
+<p class="notice">Aide pratique uniquement : elle ne remplace pas un conseil comptable, fiscal ou juridique. Relisez avant tout envoi ou publication.</p></section>
+</main><footer>SmallBiz Tools — brouillon local, rien n'est publié ni vendu depuis cette page.</footer>
+<script>const $=id=>document.getElementById(id);
+const v=id=>($(id)?$(id).value.trim():'');
+const num=id=>{const n=parseFloat(String(v(id)).replace(',','.'));return isNaN(n)?0:n;};
+const lignes=id=>v(id).split('\n').map(s=>s.trim()).filter(Boolean);
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const KEY='smallbiz-'+document.body.dataset.slug;
+function sauver(){const d={};document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id)d[e.id]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function restaurer(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEach(([k,val])=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!val;else e.value=val;}});}catch(e){}}
+function copier(){const t=$('resultat').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>msg('Copié ✓')).catch(()=>msg('Copie impossible ici : sélectionnez le texte.'));}
+function telecharger(){const b=new Blob([$('resultat').innerText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.body.dataset.slug+'.txt';a.click();URL.revokeObjectURL(a.href);}
+function msg(t){$('msg').textContent=t;}
+function exemple(){document.querySelectorAll('[data-ex]').forEach(e=>{e.value=e.dataset.ex;});generer();}
+function effacer(){try{localStorage.removeItem(KEY);}catch(e){}document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});generer();msg('Saisies effacées de cet appareil.');}
+document.addEventListener('input',()=>{sauver();generer();});
+
+let prospects=[];try{prospects=JSON.parse(localStorage.getItem(KEY+'-liste')||'[]');}catch(e){}
+function afficher(){const el=$('liste');if(!prospects.length){el.innerHTML='<p class="notice">Aucun prospect pour le moment. Remplissez le formulaire, puis « Ajouter ».</p>';return;}
+let h='<table><tr><th>Nom</th><th>Statut</th><th>€</th><th>Relance</th><th></th></tr>';
+prospects.forEach((p,i)=>{h+='<tr><td>'+esc(p.nom)+'<br><small>'+esc(p.contact)+'</small></td><td>'+esc(p.statut)+'</td><td>'+esc(p.montant)+'</td><td>'+esc(p.relance)+'</td><td><button class="sec" onclick="supprimer('+i+')">✕</button></td></tr>';});
+const total=prospects.reduce((s,p)=>s+(parseFloat(p.montant)||0),0);
+el.innerHTML=h+'</table><p><b>'+prospects.length+' prospect(s) · pipeline estimé : '+total.toFixed(2)+' €</b></p>';}
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function persister(){try{localStorage.setItem(KEY+'-liste',JSON.stringify(prospects));}catch(e){}}
+function ajouter(){if(!v('nom')){msg('Donnez au moins un nom.');return;}prospects.push({nom:v('nom'),contact:v('contact'),statut:v('statut'),montant:v('montant'),relance:v('relance'),note:v('note')});persister();afficher();generer();msg('Prospect ajouté ✓ (sur cet appareil uniquement)');}
+function supprimer(i){prospects.splice(i,1);persister();afficher();generer();}
+function exporterCSV(){const rows=[['nom','contact','statut','montant','relance','note']].concat(prospects.map(p=>[p.nom,p.contact,p.statut,p.montant,p.relance,p.note]));
+const csv=rows.map(r=>r.map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(';')).join('\n');
+const b=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mini-crm.csv';a.click();URL.revokeObjectURL(a.href);}
+function generer(){afficher();const dues=prospects.filter(p=>p.relance&&p.statut!=='Client'&&p.statut!=='Perdu').sort((a,b)=>a.relance.localeCompare(b.relance));
+$('resultat').innerText=prospects.length?('RELANCES À FAIRE (par date)\n'+(dues.map(p=>'• '+p.relance+' — '+p.nom+' ('+p.statut+')'+(p.note?' : '+p.note:'')).join('\n')||'Aucune relance datée.')):'Ajoutez un prospect pour voir ici vos relances triées par date.';}
+restaurer();generer();
+</script></body></html>

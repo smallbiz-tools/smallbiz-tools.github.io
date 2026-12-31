@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan de formation — SmallBiz Tools (version locale)</title>
+<meta name="description" content="Un mini-plan de formation : objectifs, séances, pratique, vérification. Outil gratuit, sans compte, données sur votre appareil."><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1e3a;color:#10233f}
+header{background:linear-gradient(135deg,#0b1e3a,#0e4d64);color:#fff;padding:28px 18px}header .n{color:#ffb703;font-weight:700;letter-spacing:.08em}
+h1{margin:.2em 0;font-size:clamp(26px,5vw,40px)}header p{opacity:.92;max-width:720px}
+main{max-width:980px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+label{display:block;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;padding:11px;border:1.5px solid #b9c6d8;border-radius:10px;font:inherit;font-size:16px;min-height:48px}
+input:focus,textarea:focus,select:focus{outline:3px solid #0fb5a866;border-color:#0e4d64}
+a:focus-visible,button:focus-visible{outline:3px solid #0fb5a8;outline-offset:2px}header a{color:#bfe9ff}
+textarea{min-height:84px}button{background:#ff7a00;color:#1f1300;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0;min-height:48px}
+button.sec{background:#e8eef7;color:#0b1e3a}button:active{transform:scale(.98)}
+#resultat{white-space:pre-wrap;background:#f4f8fc;border:1.5px dashed #7fb3c8;border-radius:12px;padding:14px;min-height:180px;line-height:1.5}
+.notice{font-size:.9em;color:#43536b}footer{color:#cfe0f2;text-align:center;padding:20px;font-size:.9em}
+table{width:100%;border-collapse:collapse;font-size:.92em}td,th{border-bottom:1px solid #dde6f2;padding:7px;text-align:left}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f8;min-height:48px;cursor:pointer}.chk input{width:24px;height:24px;min-height:24px;flex:none}
+@media print{header,.noprint,footer{display:none}main{display:block}.card{box-shadow:none}}</style></head>
+<body data-slug="plan-formation">
+<header><div class="n">SMALLBIZ TOOLS · OUTIL 30/31 · VERSION LOCALE NON PUBLIÉE</div>
+<h1>Plan de formation</h1><p>Un mini-plan de formation : objectifs, séances, pratique, vérification. Outil gratuit. Sans compte, sans envoi : vos saisies restent dans ce navigateur.</p>
+<p style="margin-top:10px"><a href="../index.html">← Tous les outils du lot B (17 à 31)</a></p></header>
+<main>
+<section class="card noprint"><h2>1. Remplissez</h2><label for="sujet">Sujet à apprendre</label><input id="sujet" type="text" data-ex="Faire ses devis sans erreur (exemple fictif)" placeholder="Écrivez ici…">
+<label for="public">Pour qui ?</label><input id="public" type="text" data-ex="artisans débutants" placeholder="Écrivez ici…">
+<label for="seances">Nombre de séances</label><input id="seances" type="number" data-ex="4" placeholder="Écrivez ici…">
+<label for="duree">Durée par séance (minutes)</label><input id="duree" type="number" data-ex="60" placeholder="Écrivez ici…">
+<label for="competences">Compétences visées (une par ligne)</label><textarea id="competences" data-ex="Calculer un prix
+Rédiger un devis clair
+Relancer poliment" placeholder="Écrivez ici…"></textarea>
+<div><button onclick="exemple()">Voir un exemple fictif</button>
+<button class="sec" onclick="effacer()">Effacer mes saisies</button></div>
+<p class="notice">Les exemples sont fictifs : remplacez-les par vos vraies informations, et ne gardez que ce qui est vrai.</p></section>
+<section class="card"><h2>2. Résultat</h2><div id="resultat" aria-live="polite"></div>
+<div class="noprint"><button onclick="copier()">Copier</button>
+<button class="sec" onclick="telecharger()">Télécharger .txt</button>
+<button class="sec" onclick="window.print()">Imprimer / PDF</button></div>
+<p id="msg" class="notice" role="status"></p>
+<p class="notice">Aide pratique uniquement : elle ne remplace pas un conseil comptable, fiscal ou juridique. Relisez avant tout envoi ou publication.</p></section>
+</main><footer>SmallBiz Tools — brouillon local, rien n'est publié ni vendu depuis cette page.</footer>
+<script>const $=id=>document.getElementById(id);
+const v=id=>($(id)?$(id).value.trim():'');
+const num=id=>{const n=parseFloat(String(v(id)).replace(',','.'));return isNaN(n)?0:n;};
+const lignes=id=>v(id).split('\n').map(s=>s.trim()).filter(Boolean);
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const KEY='smallbiz-'+document.body.dataset.slug;
+function sauver(){const d={};document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id)d[e.id]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function restaurer(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEach(([k,val])=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!val;else e.value=val;}});}catch(e){}}
+function copier(){const t=$('resultat').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>msg('Copié ✓')).catch(()=>msg('Copie impossible ici : sélectionnez le texte.'));}
+function telecharger(){const b=new Blob([$('resultat').innerText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.body.dataset.slug+'.txt';a.click();URL.revokeObjectURL(a.href);}
+function msg(t){$('msg').textContent=t;}
+function exemple(){document.querySelectorAll('[data-ex]').forEach(e=>{e.value=e.dataset.ex;});generer();}
+function effacer(){try{localStorage.removeItem(KEY);}catch(e){}document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});generer();msg('Saisies effacées de cet appareil.');}
+document.addEventListener('input',()=>{sauver();generer();});
+
+function generer(){try{$('resultat').innerText=(()=>{const comp=lignes('competences'),n=Math.max(1,num('seances')||1),d=num('duree')||60;
+let out=`PLAN DE FORMATION — ${v('sujet')}\nPublic : ${v('public')} · ${n} séance(s) de ${d} min\n`;
+for(let i=0;i<n;i++){const c=comp.length?comp[i%comp.length]:'Compétence';out+=`\nSéance ${i+1} : ${c}\n  ${Math.round(d*0.4)} min explication + exemple · ${Math.round(d*0.4)} min pratique guidée · ${Math.round(d*0.2)} min questions et vérification.`;}
+return out+'\n\nVérification finale : l\'apprenant refait seul, sans aide, un cas complet.\n— Ajustez le rythme au niveau réel, pas au programme rêvé.';})();}catch(e){$('resultat').innerText='Vérifiez vos saisies.';}}
+restaurer();generer();
+</script></body></html>
