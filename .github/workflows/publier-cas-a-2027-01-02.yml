@@ -1,0 +1,82 @@
+name: Publier arbre corrige Cas A 2027-01-02
+on:
+  push:
+    paths:
+      - 'patch-cas-a-2027-01-02.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Re-diff, garde-fous et publication Cas A
+        run: |
+          set -euo pipefail
+          echo "Base publique exacte: $(git rev-parse HEAD)"
+          test -f cv-signature-19.html
+          grep -q '19 € TTC' cv-signature-19.html
+          grep -q 'Vente fermée' cv-signature-19.html
+          cp cv-signature-19.html /tmp/cv-signature-19.html.bak
+          sha256sum cv-signature-19.html /tmp/cv-signature-19.html.bak
+          test -f patch-cas-a-2027-01-02.zip
+          rm -rf /tmp/arbre
+          mkdir -p /tmp/arbre
+          unzip -q patch-cas-a-2027-01-02.zip -d /tmp/arbre
+          MAP=$(find /tmp/arbre -name sitemap.xml | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+          test -n "$MAP"
+          SRC=$(dirname "$MAP")
+          echo "Racine candidate: $SRC"
+          echo 'Fichiers candidats:'
+          find "$SRC" -type f | sort
+          test ! -e "$SRC/seo-outils"
+          rm -rf "$SRC/.github" "$SRC/__MACOSX"
+          find "$SRC" -name .DS_Store -delete
+          find "$SRC" -name '*.zip' -delete
+          echo 'Copies CV du ZIP supprimees:'
+          find "$SRC" -name 'cv-signature-19.html' -print -delete
+          COUNT=$(grep -o '<loc>' "$SRC/sitemap.xml" | wc -l)
+          COUNT=$(echo "$COUNT")
+          echo "Sitemap candidat: $COUNT URL"
+          test "$COUNT" = '79'
+          grep -q 'cv-signature-19.html' "$SRC/sitemap.xml"
+          grep -q 'guides/' "$SRC/sitemap.xml"
+          if grep -q 'seo-outils/' "$SRC/sitemap.xml"; then echo 'seo-outils dans sitemap: abandon'; exit 1; fi
+          if grep -RInE --include='*.html' --include='*.js' '(stripe\.com|paypal\.com|sumup\.com|checkout\.)' "$SRC"; then echo 'Paiement/checkout actif candidat: abandon'; exit 1; fi
+          if grep -RInE --include='*.html' '(href=.tel:|wa\.me/)' "$SRC"; then echo 'Numero/contact direct candidat: abandon'; exit 1; fi
+          cp -a "$SRC"/. .
+          rm -rf seo-outils
+          cp /tmp/cv-signature-19.html.bak cv-signature-19.html
+          cmp /tmp/cv-signature-19.html.bak cv-signature-19.html
+          sha256sum cv-signature-19.html
+          rm -f patch-cas-a-2027-01-02.zip .github/workflows/publier-cas-a-2027-01-02.yml
+          test -f index.html
+          test -f offres.html
+          test -d guides
+          test ! -e seo-outils
+          COUNT=$(grep -o '<loc>' sitemap.xml | wc -l)
+          COUNT=$(echo "$COUNT")
+          echo "Sitemap final: $COUNT URL"
+          test "$COUNT" = '79'
+          grep -q 'cv-signature-19.html' sitemap.xml
+          grep -q '19 € TTC' cv-signature-19.html
+          grep -q 'Vente fermée' cv-signature-19.html
+          grep -qi 'TTC' offres.html
+          grep -qi 'fermée' offres.html
+          grep -qiE 'provisoire|envisag' offres.html
+          grep -q '69' offres.html
+          grep -q '99' offres.html
+          grep -qE '4[,.]99' offres.html
+          if grep -RInE --exclude-dir=.git --exclude-dir=.github --include='*.html' --include='*.js' '(stripe\.com|paypal\.com|sumup\.com|checkout\.)' .; then echo 'Paiement/checkout actif final: abandon'; exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          echo 'Diff contre depot public exact (noms):'
+          git diff --cached --name-status
+          echo 'Diff stat:'
+          git diff --cached --stat
+          if git diff --cached --name-only | grep -qx 'cv-signature-19.html'; then echo 'CV modifie dans diff: abandon'; exit 1; fi
+          echo 'CV absent du diff: OK (ajout sitemap seulement)'
+          git commit -m 'Publier arbre corrige Cas A 2027-01-02 (vente fermee)'
+          git push
