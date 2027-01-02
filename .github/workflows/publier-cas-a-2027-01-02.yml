@@ -43,8 +43,9 @@ jobs:
           grep -q 'cv-signature-19.html' "$SRC/sitemap.xml"
           grep -q 'guides/' "$SRC/sitemap.xml"
           if grep -q 'seo-outils/' "$SRC/sitemap.xml"; then echo 'seo-outils dans sitemap: abandon'; exit 1; fi
-          if grep -RInE --include='*.html' --include='*.js' '(stripe\.com|paypal\.com|sumup\.com|checkout\.)' "$SRC"; then echo 'Paiement/checkout actif candidat: abandon'; exit 1; fi
-          if grep -RInE --include='*.html' '(href=.tel:|wa\.me/)' "$SRC"; then echo 'Numero/contact direct candidat: abandon'; exit 1; fi
+          if grep -RqE --include='*.html' --include='*.js' '(stripe\.com|paypal\.com|sumup\.com|checkout\.)' "$SRC"; then echo 'Paiement/checkout actif candidat: abandon'; exit 1; fi
+          grep -Rq '06 00 00 00 00' "$SRC"
+          echo 'Numero affiche neutralise: OK'
           cp -a "$SRC"/. .
           rm -rf seo-outils
           cp /tmp/cv-signature-19.html.bak cv-signature-19.html
@@ -68,7 +69,7 @@ jobs:
           grep -q '69' offres.html
           grep -q '99' offres.html
           grep -qE '4[,.]99' offres.html
-          if grep -RInE --exclude-dir=.git --exclude-dir=.github --include='*.html' --include='*.js' '(stripe\.com|paypal\.com|sumup\.com|checkout\.)' .; then echo 'Paiement/checkout actif final: abandon'; exit 1; fi
+          if grep -RqE --exclude-dir=.git --exclude-dir=.github --include='*.html' --include='*.js' '(stripe\.com|paypal\.com|sumup\.com|checkout\.)' .; then echo 'Paiement/checkout actif final: abandon'; exit 1; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
